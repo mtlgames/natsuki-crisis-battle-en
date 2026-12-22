@@ -19,7 +19,7 @@ Phase 6 redraws these; update State per row. Ruling D5: translate all.
 | G11 | ©鶴田洋久/集英社, ©ANGEL・集英社1995 | ©Hirohisa Tsuruta/Shueisha, ©Angel/Shueisha 1995 | power-on notice | block `1706AA` (2bpp) | `$C2:0DF4` | EN: ©HIROHISA TSURUTA/SHUEISHA, ©ANGEL/SHUEISHA 1995 |
 | G12 | 尚弥命 on a hanging banner | "Naoya forever" (lover's vow) | cutscene 3, behind Endo; several angles | block `161452` (4bpp sprites) | `$C2:6CBA` | EN: NAOYA and a heart, read downwards |
 | G13 | 使用不可やねん… | Can't use me! (Kansai speech) | character select with the extra characters unlocked, over Kocho's portrait when he is picked (scene `select_vs_kocho`) | block `143425` (4bpp), near +7400; portrait map `$C2:D33A` (6x6 tiles), entry 11 of the table at `$C2:CFF4` | `$C2:C42A` | EN: CAN'T USE ME! |
-| G14 | ため | Charge (hold the attack) | EDIT, sign held by the bald man on a 溜め step (his END sign is already English) | block `176EF0` (4bpp sprites), second tile row | `$C3:2C19` -> VRAM `$7000` | EN: CHARGE |
+| G14 | ため | Charge (hold the attack) | EDIT, sign held by the bald man on a 溜め step (his END sign is already English) | block `176EF0` (4bpp sprites), second tile row | `$C3:2C19` -> VRAM `$7000` | EN: CHARGE UP, in two lines (one line can't be centred between the fingers) |
 
 G3-G6 are drawn by `tools/letters.py` + `asm/letters.asm`, G7-G14 by `tools/gfx.py`; `tools/shots.py SCENE..` shows them.
 
@@ -29,6 +29,10 @@ G3-G6 are drawn by `tools/letters.py` + `asm/letters.asm`, G7-G14 by `tools/gfx.
   bank `$C1`: round call `$C1:CEFC` (15), result `$C1:CF29` (17), HYAKU `$C1:CF86` (20). Layout number in `$0F77`, x `$0F7A`, y `$0F7C`.
 - Tiles go to VRAM `$7000` in 0x400-byte chunks (two rows of 16). The loaders set source `$00`, size `$03`, VMAIN `$05`, VRAM word `$06`.
 - Character -> name number: `$C0:DE5B`. The result call had room for all names at once; the English loads only the one it is about.
+- Result calls and the HYAKU count stand 46 and 30 pixels higher than in the original (`RESULT_Y`, `hyaku_count`), above raised fists and heads. At the
+  original height the longer English covered them, and with that many sprites on one line the game dropped parts of a fighter (CRUSHING WIN!!: Rina's face).
+- Names under the life bars (G7): 1P and 2P shared one set of tiles, so a 2P name shorter than its cells stopped short of the edge. The block now holds a
+  second copy that ends at the right (`HUD_RIGHT`); `hud_side` in `asm/letters.asm` picks it for 2P.
 - HYAKU count: digits at `$0F7F` (units), `$0F80`, `$0F81`; drawn at `$C0:E060-E122`.
 
 Seen and already English: title menu, option, password, character/stage select, EDIT panel, HYAKU LED board, HUD (1P, COM, PUSH START),

@@ -71,6 +71,7 @@ frame 566 of the warp run, so a first line complete before 310 makes the second 
 | `$0F59`, `$0F60`, `$0F65` | stage, HYAKU wins, round (0-2, 3 = overtime) |
 | `$0F63`, `$0F64` | time left (frames, seconds: guess) |
 | `$0F69` | fight state: 0 fighting, 1-2 knocked out, 6 round call, 7 result call, 8 bonus count, 12 HYAKU call, 13 HYAKU count, 17 HYAKU password |
+| `$15C5`-`$15C8` | HYAKU password before it is turned into letters (`$C3:1EDF`): character, wins / 10, life, and the random counter `$08E5` as a salt, so the same run gives different letters each time |
 | `$0F7E` | lettering step inside states 7, 8 and 13 |
 
 Character ids: 0 Natsuki, 1 Rina, 2-7 the other fighters, 8-10 the extra ones, 11 the disciple of HYAKU

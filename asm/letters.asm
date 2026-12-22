@@ -31,7 +31,7 @@ org $C0E185             ; was: x of LOSES = B0
 
 org $C0E060             ; M 8-bit, X 16-bit; digits at $0F7F (units), $0F80 (tens), $0F81 (hundreds)
 hyaku_count:
-    ldx.w #$0060
+    ldx.w #$0042        ; was $60: above the fighters, like the result call (RESULT_Y in tools/letters.py)
     stx !y
     lda $0F81
     bne .hundred
@@ -133,4 +133,22 @@ name_number:            ; A = character -> X = name 0-7
     lda.l !name_of,x
     tax
     rts
+
+hud_side:               ; M and X 16-bit; Y = 0 for 1P, $100 for 2P, X = the character's entry, $00 = his tiles
+    cpy.w #$0100
+    bcc .left
+    inx                 ; 2P: his own VRAM address, and the copy of the name that ends at the right edge
+    inx
+    lda $00
+    clc
+    adc.w #!hud_right
+    sta $00
+.left:
+    rtl
     assert pc() <= $C1FF00
+
+; ---- names under the life bars ----
+
+org $C0D285           ; was: CPY #$0100, BCC +2, INX, INX
+    jsl hud_side
+    nop #3

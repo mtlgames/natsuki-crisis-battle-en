@@ -17,6 +17,9 @@ SLOTS = 16  # 8x16 slots in a chunk
 
 NAMES = ["NATSUKI", "RINA", "BIGARO", "YANAGISAWA", "HONDO", "ENDO", "TSUGUO", "KANDORI"]  # the game's order, table $C0:DE5B
 DIGIT = 11  # pixels from one digit of the HYAKU count to the next
+# Result calls stand above the fighters, 46 pixels higher than the original's: the English is longer and ran into raised fists and heads,
+# and that many sprites on one line made the game drop parts of a fighter. asm/letters.asm puts the HYAKU count on the same height
+RESULT_Y = -62
 
 
 @lru_cache(None)
@@ -63,6 +66,10 @@ class Chunks:
             self.pixels[first * 8 + x + shift, y] = c
         return list(range(first, first + n))
 
+    def add_centred(self, text):
+        """add() with the word in the middle of its slots, for a call that is centred by slots."""
+        return self.add(text, -(-word(text)[0] // 8) * 8)
+
     def data(self):
         """4bpp tiles, chunk by chunk: 16 top halves, 16 bottom halves."""
         out = bytearray(self.size * 64)
@@ -107,7 +114,7 @@ def calls():
     lead = c.add("ROUND")
     rounds = [lead + c.add(d, 16) for d in "123"]
     extra = c.add("EXTRA")
-    begin = c.add("BEGIN!!")
+    begin = c.add_centred("BEGIN!!")
     for first, slots in zip((0, 9, 11), rounds):
         lay["round", first] = layout([(-39, -16, slots)])
         lay["round", first + 1] = layout([(-23, -16, slots[2:8])])
@@ -121,7 +128,7 @@ def calls():
 
     # G5 HYAKU call: 12-15 "READY" opening and closing, 16-19 "BEGIN!!" opening
     c = Chunks(32)
-    ready, begin = c.add("READY"), c.add("BEGIN!!")
+    ready, begin = c.add_centred("READY"), c.add_centred("BEGIN!!")
     for first, slots in ((12, ready), (16, begin)):
         for i, keep in enumerate((2, 4, 6, len(slots))):
             lay["hyaku", first + i] = layout(clip(slots, min(keep, len(slots))))
@@ -148,7 +155,7 @@ def calls():
     for (x, y), colour in ink.items():
         c.pixels[crush[x // 8] * 8 + x % 8, y] = colour
     c.used = 32
-    draw = c.add("DRAW")
+    draw = c.add_centred("DRAW")
     plus = [c.add(x, 16) for x in "PLUS"]
     assert c.used <= 48
     chunks["result"] = c.data()[0x400:]
@@ -160,15 +167,15 @@ def calls():
         slots = n.add(name)
         names += n.data()
         left = 128 - (word(name)[0] + 7 + verdict) // 2  # the whole line is centred; the name is drawn at x 0x68
-        lay["result", i] = layout([(left - 0x68, -16, slots)])
+        lay["result", i] = layout([(left - 0x68, RESULT_Y, slots)])
         verdict_x.append(left + word(name)[0] + 7)
     chunks["names"] = names
-    lay["result", 8], lay["result", 9] = layout([(0, -16, wins)]), layout([(0, -16, loses)])
-    lay["result", 10] = layout(clip(draw, len(draw)))
+    lay["result", 8], lay["result", 9] = layout([(0, RESULT_Y, wins)]), layout([(0, RESULT_Y, loses)])
+    lay["result", 10] = layout([(-len(draw) * 4, RESULT_Y, draw)])
     lay["result", 15] = b"\xff"  # five letters fly off one by one: しかも with its two marks; the fifth stays empty
     for i, slots in enumerate(plus):
-        lay["result", 11 + i] = layout([(0, -16, slots)])  # 8 right of the original's cells, so that four letters are centred
-    lay["result", 16] = layout([(-width // 2, -16, crush)])
+        lay["result", 11 + i] = layout([(0, RESULT_Y, slots)])  # 8 right of the original's cells, so that four letters are centred
+    lay["result", 16] = layout([(-width // 2, RESULT_Y, crush)])
     for i, x in enumerate(verdict_x):
         define[f"verdict_x{i}"] = x
     return chunks, lay, define

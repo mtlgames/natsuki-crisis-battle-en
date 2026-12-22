@@ -19,7 +19,7 @@ import textgfx  # noqa: E402
 pytestmark = pytest.mark.skipif(not build.ROM.is_file(), reason="ROM absent")
 CODE = [(0x25B9E, 0x25B9F), (0x25C3C, 0x25C40), (0x25D38, 0x25D3A), (0x25D48, 0x25D4B), (0x25D52, 0x25D55), (0x2DB00, 0x2DC00),
         (0x30F64, 0x30F67), (0x34B00, 0x34C00), (0x32E17, 0x32E1B), (0x32E29, 0x32E2D)]  # asm/text.asm
-CALLS = [(0xDDE4, 0xDDF5), (0xDFE3, 0xDFEB), (0xE060, 0xE123), (0xE151, 0xE155), (0xE185, 0xE18E), (0x1FE00, 0x1FF00),  # asm/letters.asm
+CALLS = [(0xD285, 0xD28C), (0xDDE4, 0xDDF5), (0xDFE3, 0xDFEB), (0xE060, 0xE123), (0xE151, 0xE155), (0xE185, 0xE18E), (0x1FE00, 0x1FF00),  # asm/letters.asm
          letters.LAYOUTS, (0x1CEFC, 0x1CFC2), *((site, site + 12) for site, *_ in letters.LOADERS), (gfx.HUD_TABLE, gfx.HUD_TABLE + 96)]
 
 
@@ -78,7 +78,7 @@ NO_JUMPS = {0x40F6, 0x6E7B, 0x71D0, 0x7252, 0x9285, 0xDDDC, 0xDE24, 0xDE68, 0xE0
 
 def test_no_code_jumps_into_a_hook(rom):
     found = set()
-    for a, b in CODE[1:5] + CODE[6:7] + CALLS[:5]:  # the rest is data or was free
+    for a, b in CODE[1:5] + CODE[6:7] + CALLS[:6]:  # the rest is data or was free
         bank = a & ~0xFFFF
         for i in range(bank, bank + 0xFFFC):
             rel, word = int.from_bytes(rom[i + 1:i + 2], "little", signed=True), int.from_bytes(rom[i + 1:i + 3], "little")

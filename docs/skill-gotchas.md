@@ -15,4 +15,8 @@ One line each: the reference file it belongs in, then the fact.
 - `references/pipeline.md` §Checks: play the timed scenes with the real script too, not only with the longest text. A line much shorter than the Japanese can finish so early that the engine's own auto-advance beats the scene's, and the next line starts twice.
 - `scripts/bps.py snes-checksum`: the plain sum is wrong for a 20 Mbit ROM (2.5 MB: the last 4 Mbit count four times); `build.py checksum()` here has the rule, and the test is that it gives the original its own checksum back.
 - `references/translation.md` §Review: Minors never run dry. By round 4 the reviewers proposed wordings that round 1 had rejected; fix Critical/Important, take a Minor only for a new reason, then freeze the text.
+- `references/emulator-qa.md` §Text coverage: a 16-bit read of a record's last byte also touches the first byte of the next record, so `textcover.py` counts a string nobody showed. List a byte in `strings.tsv` that only its own string reads.
+- `references/emulator-qa.md` §Visual QA: 2x2 pages of 256-pixel frames came back "unreadable" once paired with the original (the pair passes 2000 px and is scaled down). One SNES frame per sheet reads well.
+- `references/graphics.md` §Edit: English lettering is wider than the Japanese; on SNES, sprites on the lines of a fighter also hit the 34-tiles-a-line limit and parts of him vanish. Move the call off his lines.
+- `references/graphics.md` §Edit: fixed-cell labels used on both sides of the screen (1P and 2P names) need a left-aligned and a right-aligned copy.
 - `references/graphics.md` §Survey: forcing every list entry (EDIT steps, the locked character) found a drawn sign and a stamped portrait that the tour missed.

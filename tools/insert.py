@@ -50,6 +50,18 @@ def text(rom, out, store, override=None):
             out[table + i * width:table + (i + 1) * width] = at.to_bytes(3, "little")[:width]
 
 
+def addresses(rom):
+    """{id: CPU address of a byte the engine reads only to show that string} in a built ROM, from the pointer tables.
+
+    The record's first byte; the second of a battle header, because the engine's 16-bit read of a header's last byte also touches the next header."""
+    out = {}
+    for id_, name, slots, *_ in textgfx.texts():
+        table, _, width = TABLES[name]
+        at = int.from_bytes(rom[table + slots[0] * width:table + (slots[0] + 1) * width], "little")
+        out[id_] = at if width == 3 else (0xC30000 | at) + 1  # 16-bit pointers: battle, bank $C3
+    return out
+
+
 def assemble(rom, source, defines):
     """rom with asm/<source> applied; defines = {name: number}."""
     with tempfile.TemporaryDirectory() as d:

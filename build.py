@@ -17,6 +17,7 @@ import gfx  # noqa: E402
 import insert  # noqa: E402
 import letters  # noqa: E402
 import repack  # noqa: E402
+import textgfx  # noqa: E402
 
 ROM = ROOT / "rom" / "Natsuki Crisis Battle (Japan).sfc"
 OUT = ROOT / "build" / "natsuki_crisis_battle_en.sfc"
@@ -32,7 +33,7 @@ def build(field="en", override=None):
     store = insert.storage(rom, out)
     insert.text(rom, out, store, override)
     gfx.apply(rom, out, store)
-    defines = letters.apply(rom, out, store)
+    defines = letters.apply(rom, out, store) | {"hud_right": gfx.HUD_RIGHT}
     return checksum(insert.assemble(insert.assemble(out, "text.asm", {}), "letters.asm", defines))
 
 
@@ -53,7 +54,12 @@ def main():
     a = ap.parse_args()
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.unlink(missing_ok=True)  # a failed build must not leave a stale ROM
-    a.out.write_bytes(build(override=dict(q.split("=", 1) for q in a.qa)))
+    rom = build(override=dict(q.split("=", 1) for q in a.qa))
+    if a.out == OUT:  # what the QA gates read: textcover.py and qa_gate.py scope
+        (OUT.parent / "strings.tsv").write_text("".join(f"{i}\t{at:X}\n" for i, at in insert.addresses(rom).items()), encoding="utf-8", newline="\n")
+        rows = [("id", "group", "jp", "en"), *((i, name, jp, text) for i, name, _, jp, text in textgfx.texts())]
+        (OUT.parent / "text.tsv").write_text("".join("\t".join(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    a.out.write_bytes(rom)
     print(f"wrote {a.out}")
 
 

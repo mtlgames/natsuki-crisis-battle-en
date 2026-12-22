@@ -16,3 +16,4 @@ D1-D8 are the owner's standing answers for one-shot runs (harness prompt), unles
 | D6 | 2026-12-22 | Specs and plans | need approval, pre-approved | Pre-approved: keep going through every checkpoint. |
 | D7 | 2026-12-22 | Existing saves / savestates | user provides, none | None; build the debug tool as usual. |
 | D8 | 2026-12-22 | Review agent | this agent, other | `claude:claude-opus-5-6:high` (harness setting), via `review_agent.py`. |
+| D9 | 2026-12-23 | Height of the calls at the end of a round (default, not asked) | original height, smaller lettering, higher up | Higher up, above the fighters: at the original height NAME WINS, n BEATEN!! and CRUSHING WIN!! covered fists and faces; smaller lettering would lose the punch. |

@@ -106,7 +106,8 @@ def label(text, font):
 def lettering(text, name, size, gap=1, stretch=1.0):
     """TrueType text without smoothing, `stretch` times as tall: {(x, y)} from the top left of its ink."""
     font, pen, ink = ImageFont.truetype(str(FONTS / name), size * 4), 0, set()
-    for c in text:
+    for before, c in zip(" " + text, text):
+        pen -= 3 * (before + c == "VA")  # both lean away from each other
         im = Image.new("L", (size * 12, size * 12))
         ImageDraw.Draw(im).text((size * 4, size * 8), c, font=font, fill=255, anchor="ls")
         im = im.resize((size * 3, round(size * 3 * stretch)), Image.BOX)
@@ -143,23 +144,27 @@ def ring(ink):
 
 HUD = ["Natsuki", "Rina", "Yanagisawa", "Kandori", "Endo", "Hondo", "Bigaro", "Tsuguo", "Natsuki", "Rina", "Kandori", "Disciple"]  # by character id
 HUD_TABLE = 0x00D2BB  # 8 bytes a character: u16 source (0x2DD5 + offset in the block), bytes of a tile row, VRAM word for 1P, for 2P
+HUD_RIGHT = 0xA00  # bytes from 1P's copy of the names to 2P's; asm/letters.asm hud_side adds it
 
 
 def hud(blocks):
-    """G7: names under the life bars, 8 cells for each side; 2P's names end at the right edge."""
+    """G7: names under the life bars, 8 cells for each side. Two copies: 1P's start at the left edge, 2P's (HUD_RIGHT) end at the right one."""
     tiles, names = blocks(0x070020, 2), sorted(set(HUD), key=HUD.index)
-    tiles.resize(-(-len(names) // 2) * 32)
+    half = -(-len(names) // 2) * 32
+    assert half * 16 == HUD_RIGHT
+    tiles.resize(half * 2)
     tiles.data[:] = bytes(len(tiles.data))
     first = {name: i // 2 * 32 + i % 2 * 8 for i, name in enumerate(names)}
     size = {}
     for name in names:
         ink, _ = label(name, "helvB10")
-        left = min(x for x, _ in ink)
-        size[name] = -(-(max(x for x, _ in ink) - left + 3) // 8)
-        cells = Cells.grid(tiles, [[first[name] + r * 16 + c for c in range(size[name])] for r in range(2)])
+        left, right = min(x for x, _ in ink), max(x for x, _ in ink)
+        size[name] = -(-(right - left + 3) // 8)
         assert size[name] <= 8
-        cells.draw(ring(ink), 1 - left, 12, 3)
-        cells.draw(ink, 1 - left, 12, 1)
+        for copy, x in ((0, 1 - left), (half, size[name] * 8 - 2 - right)):
+            cells = Cells.grid(tiles, [[copy + first[name] + r * 16 + c for c in range(size[name])] for r in range(2)])
+            cells.draw(ring(ink), x, 12, 3)
+            cells.draw(ink, x, 12, 1)
     for i, name in enumerate(HUD):
         entry = (0x2DD5 + first[name] * 16, size[name] * 16, 0x5280, 0x5300 - size[name] * 8)
         blocks.out[HUD_TABLE + i * 8:HUD_TABLE + i * 8 + 8] = b"".join(v.to_bytes(2, "little") for v in entry)
@@ -168,7 +173,7 @@ def hud(blocks):
 def bubbles(blocks):
     """G8, G9: Natsuki on the continue screen and at game over; both are 16x16 sprites side by side."""
     tiles = blocks(0x173697, 4)
-    for first, right, x, lines in ((0x44, 39, 2, ("PRESS", "START")), (0x60, 48, 2, ("HURRY,", "HURRY!"))):  # the smile right of 39 stays
+    for first, right, x, lines in ((0x44, 39, 2, ("PRESS", "START")), (0x60, 48, 0, ("HURRY,", "HURRY!"))):  # the smile right of 39 stays
         cells = Cells(tiles, sprites(*((first + i * 2, i % 3 * 2, i // 3 * 2, 1) for i in range(6))))
         cells.replace((0, 6, right, 31), {3, 5}, 6)
         for text, y in zip(lines, (15, 26)):
@@ -181,12 +186,13 @@ def bubbles(blocks):
 def game_over(blocks):
     """G10: two words on layer 1, a childish drawl like the original's."""
     tiles = blocks(0x142EDA, 4)
-    for text, rows in (("GAAME",[range(0x01, 0x0C), range(0x11, 0x1C), [*range(0x0C, 0x10), *range(0x20, 0x27)], [*range(0x1C, 0x20), *range(0x30, 0x37)]]),
-                       ("OVAAR",[[*range(0x28, 0x30), 0x40, 0x41], [*range(0x38, 0x40), 0x50, 0x51, 0x52], range(0x43, 0x4F), range(0x53, 0x5F)])):
+    # x: together the words stand in the middle of the screen. y 9 keeps off OVAAR's top row, which is two cells short of the others
+    for text, right, rows in (("GAAME", 87, [range(0x01, 0x0C), range(0x11, 0x1C), [*range(0x0C, 0x10), *range(0x20, 0x27)], [*range(0x1C, 0x20), *range(0x30, 0x37)]]),
+                              ("OVAAR", 87, [[*range(0x28, 0x30), 0x40, 0x41], [*range(0x38, 0x40), 0x50, 0x51, 0x52], range(0x43, 0x4F), range(0x53, 0x5F)])):
         cells = Cells.grid(tiles, rows)
         clear(cells)
-        ink = lettering(text, "Knewave-Regular.ttf", 21, gap=2, stretch=1.45)
-        x, y = place(ink, (0, 0, len(rows[0]) * 8, 32))
+        ink = lettering(text, "Knewave-Regular.ttf", 21, gap=2, stretch=1.2)
+        x, y = right - 1 - max(x for x, _ in ink), 9
         cells.draw(ring(ink), x, y, 2)
         cells.draw(ink, x, y, 1)
     clear(Cells.grid(tiles, [[0x10, 0x27, 0x37, 0x42, 0x4F]]))  # tails and marks above and below the words
@@ -232,15 +238,17 @@ def unavailable(blocks):
         cells.draw(ink, 24 - (min(x for x, _ in ink) + max(x for x, _ in ink) + 1) // 2, y, 0xF)
 
 
-CHARGE = ("###.#.#.###.###.###.###", "#...#.#.#.#.#.#.#...#..", "#...#.#.#.#.#.#.#...#..", "#...###.###.##..#.#.##.", "#...#.#.#.#.#.#.#.#.#..",
-          "#...#.#.#.#.#.#.#.#.#..", "###.#.#.#.#.#.#.###.###")  # helvB08 is too wide for the paper
+CHARGE = ("###.#.#.###.###.###.###", "#...#.#.#.#.#.#.#...#..", "#...###.###.##..#.#.##.", "#...#.#.#.#.#.#.#.#.#..", "#...#.#.#.#.#.#.#.#.#..",
+          "###.#.#.#.#.#.#.###.###")  # helvB08 is too wide for the paper
+UP = ("##..##.#####.", "##..##.##..##", "##..##.##..##", "##..##.#####.", "##..##.##....", ".####..##....")  # the fingers leave no room for a wider line
 
 
 def sign(blocks):
     """G14: the sheet the principal holds up on a charging step."""
     cells = Cells.grid(blocks(0x176EF0, 4), [(0x4A, 0x4B, 0x65, 0x66), (0x5A, 0x5B, 0x63, 0x64)])
     cells.replace((5, 1, 27, 15), {6, 8, 0xE}, 0xF)
-    cells.draw([(x, y) for y, line in enumerate(CHARGE) for x, c in enumerate(line) if c == "#"], 5, 2, 0xE)
+    for word, x, y in ((CHARGE, 4, 2), (UP, 9, 9)):
+        cells.draw([(i, j) for j, line in enumerate(word) for i, c in enumerate(line) if c == "#"], x, y, 0xE)
 
 
 def notice(blocks):
@@ -255,17 +263,17 @@ def notice(blocks):
     pictures, used = [], 1
     for row, text in lines:
         ink, width = label(text, "helvB14")
-        cols = -(-width // 8)
+        cols = -(-width // 16) * 2  # even, so that its middle is the screen's
         first = 16 - cols // 2
         cells = {(c, r): used + r * cols + c for c in range(cols) for r in range(2)}
         used += cols * 2
         for (c, r), t in cells.items():
             words[(row + r) * 32 + first + c] = attr | t
-        pictures.append((cells, ink))
+        pictures.append((cells, ink, (cols * 8 - width) // 2))
     tiles.resize(used)
     tiles.data[:] = bytes(len(tiles.data))
-    for cells, ink in pictures:
-        Cells(tiles, cells).draw(ink, 0, 13, 1)
+    for cells, ink, x in pictures:
+        Cells(tiles, cells).draw(ink, x, 13, 1)
     tilemap.set_words(words)
 
 

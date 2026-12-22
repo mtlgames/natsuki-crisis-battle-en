@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator: not started. Last build: full English build, smoke ok (2026-12-23).
+- **Phase:** 9. Release: not started. Phase 8 passed 2026-12-23 on the current build.
 - **Done:** Phase 0 (setup). Phase 1 (recon): `docs/re/README.md` indexes the notes. No earlier translation found.
   Phase 2 (debug tool): `tools/debug/warp.lua` reaches 124 scenes from a cold boot (`tools/debug/scenes.tsv`), states and proof shots
   in `work/states/`. Commands are in `AGENTS.md`.
@@ -15,11 +15,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `tools/gfx.py` (packed blocks). The logo and its wallpaper (G1, G2) stay Japanese under D5: there is no official English logo.
   Phase 7 (insert, fit, check): `tools/check.py --full` is every check in one command (13-25 min, most of it waiting for shared emulator slots).
   `docs/polish.md` is ruled and the text is final. The build writes a valid header checksum. Tests: no code jumps into a hook, no write outside the allowed ranges.
+  Phase 8 (QA): `tools/tour.py` shoots every scene, line, label and long sequence on both ROMs, `tools/qa.py` is the gate (smoke, 82/82 strings shown in their
+  scenes, centring, 246 sheets reviewed EN beside JP in two passes). Fixed from the review: result calls and HYAKU count moved above the fighters (D9), CHARGE UP sign,
+  2P names flush right, GAAME OVAAR, HURRY bubble, DRAW / BEGIN / READY and the notice centred. Looked into and not bugs: scene 2 lightning, the HYAKU password
+  (random salt), cutscene 3 ending sooner (`work/qa/verdicts/recheck_1.tsv`, reasons in `docs/visual-qa-brief.md`).
 - **Tools added:** `tools/batches.py` (lint, check, `fix FILE` for corrections), `tools/story_review.py` (re-reviews the chapters whose text changed;
   run it after every script edit), `tools/shots.py SCENE.. [--jp] [--dump]` (proof shots), `tools/debug/ppumap.py` (which tile sits where).
-- **Next:** Phase 8: visual-QA manifest and verdicts over the proof shots in `work/states/` (fresh, from this build) and `work/qa/view/`, `textcover.py`,
-  stress saves do not apply (no SRAM). The controller has looked at the round, result, HYAKU, notice, continue, game over, Kocho and CHARGE shots: all
-  English and in place; the banner (cutscene 3) was last seen in phase 6. `win_11` says "YANAGISAWA WINS" over the HUD name "Disciple": the original's own table
+- **Next:** Phase 9: `tools/release.py` from the skill's `assets/release.py`, agent playtest of every chapter on the release candidate (`docs/bugs.md`), README with
+  the base ROM hashes, 4 screenshots. The build is final unless the playtest finds something; after a change run the QA round in `AGENTS.md` (unchanged pixels keep
+  their verdicts). Stress saves do not apply (no SRAM). Fights were only seen in forced scenes, never played through: the playtest covers that. `win_11` says "YANAGISAWA WINS" over the HUD name "Disciple": the original's own table
   (`$C0:DE5B`) does that, not a bug.
 - **Timing:** scenes that move on with their animation cut long text off (`docs/re/modes.md`). Two full lines are safe everywhere but in
   `cutscene_28`, `29`, `31`, `32`, `34`: one line, the build refuses two. `tools/viewer.py` can't see this (it shows all strings in one scene); `tools/texttime.py` does. A line can also be too short: `cutscene_33` has two lines on purpose.
