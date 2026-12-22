@@ -1,2 +1,2 @@
 # SHA-1 of the supported dump, in sha1sum format (`sha1sum -c rom.sha1` works too). One line per file for discs.
-<sha1>  rom/<file>
+ce568cc556bd293866452b338ab746ab517d15df  rom/Natsuki Crisis Battle (Japan).sfc

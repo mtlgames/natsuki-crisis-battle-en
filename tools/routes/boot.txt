@@ -1,0 +1,4 @@
+# Cold boot past the title. PUSH START is taken from about frame 1200; earlier presses at 900 do nothing.
+1300 -
+6 start
+300 -
