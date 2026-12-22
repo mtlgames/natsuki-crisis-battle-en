@@ -1,6 +1,7 @@
 -- Debug warp: from a cold boot, jump to one scene of tools/debug/scenes.tsv.
 --   emu.py ROM --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='cut_03'" --frames 1200 --sheet
---   options, each --var NAME=1: GOD (1P life stays full), STAY (run on after the scene is reached), TRACE (log state changes)
+--   options, each --var NAME=1: GOD (1P life stays full), STAY (run on after the scene is reached), TRACE (log state changes),
+--   TRAP (original ROM only: fail when free space is read)
 -- A scene is: the mode to enter with the RAM it reads (enter), pokes and presses on the way (steps), and the RAM or code
 -- event that proves the screen is up (goal). `hold` frames after the goal the run ends, so the last frame is the proof shot.
 -- scene_states.py regen passes SCENE_FLAG/SCENE_VAL; "SCENE_OK <scene>" is logged when that byte and the goal both hold.
@@ -20,9 +21,10 @@ local typed16, typed8 = 0, 0
 L.on_exec(0xC25DA9, 0xC25DA9, function() typed16 = typed16 + 1 end)
 L.on_exec(0xC30FBF, 0xC30FBF, function() typed8 = typed8 + 1 end)
 
--- $C0:01AD is the main loop's idle spin: it runs only after the mode's init, while $08D4/$08D6 change before it
+-- $C0:01AD is the main loop's idle spin: it runs only after the mode's init, while $08D4/$08D6 change before it.
+-- $C0:01B2 is its way out, once a frame: a hook on the spin itself fires thousands of times a frame
 local running = false
-L.on_exec(0xC001AD, 0xC001AD, function() running = r16(MODE_NEXT) == 0xFFFF end)
+L.on_exec(0xC001B2, 0xC001B2,function() running = r16(MODE_NEXT) == 0xFFFF end)
 local inMode, since = nil, 0  -- current mode once its init is done, frames in it
 local sinceStep = 0           -- frames since the last step ran
 local function later(n) return function() return sinceStep >= n end end
@@ -128,6 +130,15 @@ for _, n in ipairs({ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 20, 99, 100 }) do
 end
 scene("hyaku_password", hyaku(9), both(mode(1), at(FIGHT, 17)), 60, { hp(HURT, OUT_COLD) })  -- every tenth win
 scene("hyaku_lose", hyaku(5), letters(13, 7), 60, { hp(OUT_COLD, HURT) })
+
+-- TRAP: on the ORIGINAL ROM, fail if anything reads the free space the build writes to (tools/insert.py FREE, asm/text.asm)
+if TRAP then
+  for _, r in ipairs({ { 0x02DB00, 0x02DBFF }, { 0x034B00, 0x034BFF }, { 0x220D44, 0x22FFFF }, { 0x263AA0, 0x27FFFF } }) do
+    emu.addMemoryCallback(L.safe(function(a, v)
+      L.fail(("TRAP: read of free space at %06X = %02X, pc %06X"):format(a, v, L.pc()))
+    end), emu.callbackType.read, r[1], r[2], emu.cpuType.snes, emu.memType.snesPrgRom)
+  end
+end
 
 -- No SCENE: only the cheats (a normal boot)
 local s = SCENE and SCENE ~= "" and (S[SCENE] or error("warp.lua: no scene " .. tostring(SCENE)))

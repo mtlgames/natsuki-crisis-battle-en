@@ -9,14 +9,17 @@ Hooks: `git config core.hooksPath tools/hooks` (pre-commit runs the check).
 - Smoke:    `python -X utf8 tools/skillrun.py emu.py build/natsuki_crisis_battle_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 tools/skillrun.py emu.py build/natsuki_crisis_battle_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 2400` (scenes: `tools/debug/scenes.tsv`; ends on the proof shot, `--var STAY=1` runs on; never ask the user to play to a scene)
 - States:   `python -X utf8 tools/skillrun.py scene_states.py regen tools/debug/scenes.tsv --rom build/natsuki_crisis_battle_en.sfc --warp tools/debug/warp.lua --out work/states --jobs 8` (after code, font or graphics changes)
-- Strings:  `python -X utf8 tools/viewer.py [--only battle]` -> work/qa/view/ (every string id in its own box, one shot each)
+- Strings:  `python -X utf8 tools/viewer.py [--only battle] [--torture]` -> work/qa/view/ (every string id in its own box, one shot each, pixels compared with the typeset text)
+- Timing:   `python -X utf8 tools/texttime.py [--rom ROM] [--only cut_16]` (each cutscene and conversation played with the longest text: fails on a line cut off)
+- Test line: `python -X utf8 build.py --out work/qa/t.sfc --qa "battle_00=<F2>Hondo: ...|..."`
+- Fit:      `python -X utf8 tools/textgfx.py` then `python -X utf8 tools/skillrun.py boxes.py work/boxes_text.tsv docs/boxes.tsv` (widths in `docs/boxes.tsv`; the build stops on a line that does not fit)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Natsuki Crisis Battle (Japan).sfc` (gitignored; 2,621,440 bytes, HiROM + FastROM, no SRAM, no copier header; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`).
 - Emulator: this repo's own copy in `tools/mesen/` (MesenCE QA fork qa-3, https://github.com/mtlgames/MesenCE/releases/download/qa-3/Mesen_qa-3_Windows.zip, via `fetch_emu.py mesen --version qa-3`; gitignored). Assembler `tools/asar/` (v1.91, `fetch_emu.py asar`). Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
-- Text: `script/`. Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
+- Text: `script/`. Tables (Japanese only): `tbl/`. English is typeset at build time (`tools/textgfx.py`, `fonts/`), engine `asm/text.asm`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
 
 ## Rulings
 - Edit source files (.py .lua .asm .tbl .json) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.

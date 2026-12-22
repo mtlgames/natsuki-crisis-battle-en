@@ -37,7 +37,8 @@ Known issues: <none known / see [Issues](../../issues)>.
 
 ## Build your own patched ROM
 
-Needs Python 3.12+ and your own dump of the Japanese game.
+Needs Python 3.12+, the assembler asar 1.91 (https://github.com/RPGHacker/asar/releases, as `tools/asar/asar.exe`) and your own dump of the
+Japanese game.
 
 ```sh
 git clone https://github.com/mtlgames/natsuki-crisis-battle-en
@@ -60,5 +61,11 @@ If you enjoy this translation, you can support my work on Ko-fi:
 Tools and English translation: MIT. The original Japanese text in `script/` is the rights holders' and is included only so
 the translation can be checked against it. Natsuki Crisis Battle is (c) Hirohisa Tsuruta / Shueisha, Angel; this project is not affiliated with them.
 Do not share patched ROMs.
+
+Fonts: Helvetica bitmaps from X.org `font-adobe-75dpi`. Copyright 1984-1989, 1994 Adobe Systems Incorporated. Copyright 1988, 1994
+Digital Equipment Corporation. Adobe is a trademark of Adobe Systems Incorporated which may be registered in certain jurisdictions.
+Permission to use, copy, modify, distribute and sell this software and its documentation for any purpose and without fee is hereby
+granted, provided that the above copyright notices appear in all copies and that both those copyright notices and this permission
+notice appear in supporting documentation (full text, with the disclaimer: `fonts/COPYING.adobe-75dpi`).
 
 The translation was made with extensive AI assistance (Claude by Anthropic). Corrections are very welcome.

@@ -42,8 +42,8 @@ local function enter()
   if VIEW == "card" then w8(0x1214, math.max(id - 1, 0)) end  -- the game's index is $1214 + 1
   w16(MODE_NEXT, T.mode)
 end
-local running = false  -- the mode's init is done: $C0:01AD is the main loop's idle spin
-L.on_exec(0xC001AD, 0xC001AD, function() running = r16(MODE_NEXT) == 0xFFFF end)
+local running = false  -- the mode's init is done: $C0:01B2 ends the main loop's idle spin ($C0:01AD), once a frame
+L.on_exec(0xC001B2, 0xC001B2,function() running = r16(MODE_NEXT) == 0xFFFF end)
 local started, idle, inEdit = false, 0, 0
 L.on_frame(function(n)
   local ready = running and r16(MODE)

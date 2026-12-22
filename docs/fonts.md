@@ -5,5 +5,8 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| fonts/helvR12.bdf | https://gitlab.freedesktop.org/xorg/font/adobe-75dpi (master, 2026-12-22) | Adobe/DEC permissive (`fonts/COPYING.adobe-75dpi`): use, copy, modify, distribute, sell; keep the copyright and permission notice in the documentation (README, Licence) | yes, as rendered glyphs | cutscenes, "Natsuki VS ..." card | none |
+| fonts/helvR10.bdf | same | same | yes, as rendered glyphs | speech boxes before a fight, EDIT labels | none |
+
+Picked over drawing a font: proportional, drawn by hand at this size, one-pixel strokes like the Japanese font. Tried on the same
+lines: helvR08 (cramped), helvR14 (34 characters a line in a cutscene, 12 gives 38), helvB10 and helvB12 (heavier than the original).

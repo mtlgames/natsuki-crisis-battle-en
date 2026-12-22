@@ -9,7 +9,7 @@ decodes every table below; `tests/test_recon.py` holds the anchors. Offsets are 
 |---|---|---|---|---|---|
 | cutscene | `025DB2`, 24-bit | 35 (34 unique, 20 = 22) | `02B557-02BB45` | 16x16 | under the story and ending pictures (mode 8) |
 | card | `026385`, 24-bit | 10 (7 unique) | `0263A3-02644B` | 16x16 | "なつき VS 本堂" card, index = `$1214` + 1 (`$C2:6230`) |
-| edit | `0339B4`, 24-bit | 71 (19 unique) | `033A89-033B6D` | 16x16 | EDIT mode move labels, 6 cells each (近パンチ弱) |
+| edit | `0339B4`, 24-bit | 71 (19 unique) | `033A89-033B6D` | 16x16 | EDIT mode move labels, 6 cells each, 5 on screen (近パンチ弱) |
 | battle | `0319D5`, 16-bit in bank `$C3` | 22 | `031C5D-031EE0` | 8x8 | speech boxes before a story fight |
 | credits | `031B1F`, 16-bit in bank `$C3` | 74 | `032387-032798` | A = `01`, space `00`, `2A` rule | staff roll: **already in Latin letters**, nothing to translate |
 
@@ -59,12 +59,39 @@ built by code from immediates; the marker build tour (phase 5) would show it. Th
 - The font already has A-Z (`9E`-`B7`) and 0-9 (`B8`-`C1`), not a-z. Tiles `CE`-`FF` are blank in the block; whether another
   loader writes there is not checked.
 
+## English engine (`asm/text.asm`, `tools/textgfx.py`, `tools/insert.py`) - verified (`tools/viewer.py` compares every box with the typeset pixels)
+
+82 fixed strings, no variables: `textgfx.py` typesets each one at build time (proportional, `fonts/helvR12.bdf` and `helvR10.bdf`) and
+the game only copies tiles. Free space holds the records; the pointer tables point at them; the Japanese is wiped with FF.
+
+| Hook | Was | Now |
+|---|---|---|
+| `$C2:5C3C` | glyph copy loop | `JML $C2DB00`: copy the record's tiles to `$7F:A000` |
+| `$C2:5D38`, `5D48`, `5D52` | one step = 16 pixels | one step = one 8-pixel column |
+| `$C2:5B9E` | 8 frames a step | 3 (why: `modes.md`, HYAKU endings) |
+| `$C3:2E17`, `2E29` | EDIT label map, 2 rows of 10 columns (entries 7-8 of the map list at `$C3:2DF7`: 9 destinations, 9 sources, 9 sizes) | `$C3:3A89` (where the Japanese labels were), 12 columns |
+| `$C3:0F64` | type the next 8x8 character | `JMP $C34B00`: queue the string's tiles for DMA once, then reveal one column every 4 frames |
+
+- **16x16 record:** one word per column (0; `FFFE` = next line), `FFFF`, u16 tile bytes, tiles in VRAM order. The line buffer holds 64
+  columns for both lines. Cards (22 columns) and EDIT labels (12) are drawn whole on the game's own map, so they have no column words.
+- **8x8 record:** 7-byte header in bank `$C3` where the Japanese was (tail, end of line 1, start and end of line 2, 24-bit tile address)
+  and 5 x 26 tiles, sent to BG3 tiles `02`-`83` (the kana; letters, digits and frame from `9E` up stay). Two lines at an 11-pixel pitch share the
+  middle box row, so that row exists twice: with line 1 alone, then with both. `15B7` = 0 new, 1 line 1, 2 line 2; `15B9` = column.
+- `F0`/`F1` in the script are ignored (the line count places the text); `F2`/`F3` still pick the tail.
+- A second line hangs under the first word after `Speaker: `. Box widths: `docs/boxes.tsv`.
+
 ## Speaker names
 
 Speakers are written into the string (`本堂「`, `かんどり「`), not added by code. The second line is indented with spaces to line up.
 
-## Free space - candidates (runs of FF at bank ends, not trap-tested)
+## Free space - runs of FF at bank ends
+
+The ranges the build uses are trap-tested: nothing in the original ROM reads `220D44-22FFFF`, `263AA0-27FFFF`, `02DB00-02DBFF` or
+`034B00-034BFF` in any of the 124 scenes (`warp.lua` option `TRAP`; it fires on the English build). The others are candidates only.
 
 `034AB1-040000` 46 KB (bank `$C3`, same bank as battle text), `02DAC5-030000` 9.5 KB (bank `$C2`, same bank as cutscene text),
 `01DF61-020000` 8 KB, `0864E1-090000` 39 KB, `0D7B20-0E0000` 34 KB, `130900-140000` 63 KB, `1FABFC-200000` 21 KB, `20415C-210000`
 48 KB, `220D44-230000` 62 KB, `263AA0-280000` 116 KB. No expansion needed for a script this small.
+
+Used by the build: text tiles from `263AA0` to the end, then from `220D44` (about 6 KB so far); code at `02DB00`, `034B00-034BDD`. Left for the
+phase 6 graphics: about 55 KB at `2225A0` and the other ranges.

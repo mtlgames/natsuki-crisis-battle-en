@@ -42,7 +42,11 @@ Modes 0 and 2 run, so phase 2 can lean on them.
 | 12 | Kandori beaten, sunset | 26+ | not scenes |
 
 Scene 11 follows the 100th HYAKU win (`$C0:269C`) and goes on to 15. The HYAKU endings (15-22) run for a fixed time: a line longer than
-the original at 8 frames a character is cut off (seen: scene 15 stopped before the end of string 0). **Phase 5 must check this.**
+the original at 8 frames a character is cut off (seen: scene 15 stopped before the end of string 0). Cause: many scenes call the
+text engine (`$C2:5B5E`) only in the states where an animation runs; when it ends (`$1217` + 1) the text stops half-typed and stays so.
+The English engine types 8 pixels in 3 frames (the Japanese: 4), enough for two lines as wide as the box in every scene, also
+Rina's wink (16, 24), which cut them off at 4. Exceptions: the strings of scenes 19 and 21 and the second one of 22 get one line (`ONE_LINE` in `tools/textgfx.py`).
+`tools/texttime.py` plays all 23 scenes and 10 conversations with the longest text and fails on a cut or on a line gone within 80 frames.
 
 ## RAM - verified by the warps in `tools/debug/warp.lua`
 

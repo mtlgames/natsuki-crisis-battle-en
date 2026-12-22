@@ -1,8 +1,10 @@
-"""Show every string of the game in its own box (tools/debug/viewer.lua) and fail unless each id was drawn and shot.
+"""Show every string of the game in its own box (tools/debug/viewer.lua); fail unless each id was shot and its pixels are the typeset ones.
 
-    python -X utf8 tools/viewer.py [--rom build/natsuki_crisis_battle_en.sfc] [--out work/qa/view] [--only battle] [--jobs 8]
+    python -X utf8 tools/viewer.py [--rom ROM] [--out work/qa/view] [--only battle] [--jobs 8] [--torture | --no-check]
 
-Shots: OUT/<table>_<id>.png. Table sizes come from tools/textdump.py. Exit 1 lists the ids that are missing.
+Shots: OUT/<table>_<id>.png. Table sizes come from tools/textdump.py. Exit 1 lists the ids that are missing or drawn wrong.
+--torture builds a test ROM first: every ASCII character and lines as wide as the box, in place of the first strings of each table.
+--no-check only wants a shot of each id: for the original ROM.
 """
 import argparse
 import re
@@ -10,15 +12,70 @@ import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from itertools import product
 from pathlib import Path
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+import bdf  # noqa: E402
+import build  # noqa: E402
+import textgfx  # noqa: E402
 from skill import SCRIPTS  # noqa: E402
 from textdump import ROM, tables  # noqa: E402
 
-BLOCK = {"cutscene": 7, "card": 5, "edit": 71, "battle": 8}  # ids per cold boot; an EDIT label takes 20 frames, the rest ~300
+BLOCK = {"cutscene": 5, "card": 5, "edit": 36, "battle": 4}  # ids per cold boot; an EDIT label takes 20 frames, the rest ~300
 BLANK = 1100  # bytes: a one-colour 256x239 PNG is smaller
+# Text area on a shot (x0, y0, x1, y1), and the dimmest channel that counts as ink
+AREA = {"cutscene": (0, 172, 256, 232), "card": (40, 125, 248, 148), "edit": (160, 196, 256, 212), "battle": (24, 47, 232, 71)}
+INK = {"cutscene": 200, "card": 200, "edit": 180, "battle": 200}
+
+
+def full_line(name):
+    """A line exactly as wide as the table's box."""
+    font, limit = textgfx.FONT[name], textgfx.limits()[name]
+    body = "W" * (limit // bdf.advance("W", font) - 2)
+    return next(t for tail in product("WMnti", repeat=4) if bdf.width(t := body + "".join(tail), font) == limit)
+
+
+def torture():
+    """{id: text}: all of ASCII in every box, double spaces included, then two lines that fill the box to the last pixel."""
+    limit, out = textgfx.limits(), {}
+    for name, font in textgfx.FONT.items():
+        lines, line = [], "  "
+        for c in map(chr, range(33, 127)):
+            if c == "|":  # the script's line break
+                continue
+            if bdf.width(line + c, font) > limit[name]:
+                lines, line = [*lines, line], ""
+            line += c
+        full = full_line(name)
+        lines += [line, full, full]
+        n = textgfx.LINES[name]
+        texts = ["|".join(lines[i:i + n]) for i in range(0, len(lines), n)]
+        ids = [i for i, table, *_ in textgfx.texts() if table == name]
+        out |= dict(zip(ids, (t if name != "battle" else ("<F2>", "<F3>")[k % 2] + t for k, t in enumerate(texts)), strict=False))
+    return out
+
+
+def expected(name, text, limit):
+    """{(x, y)} of the ink on a shot."""
+    lines = textgfx.layout(name, text, limit)
+    x0, bases = {"cutscene": (0, (187, 211)), "card": (56, (139,)), "edit": (160, (206,)),
+                 "battle": (24, (62,) if len(lines) == 1 else (56, 67))}[name]
+    return {(x0 + x + dx, y + dy) for (x, line), y in zip(lines, bases) for dx, dy in bdf.pixels(line, textgfx.FONT[name])}
+
+
+def wrong(shot, name, text, limit):
+    """What differs between a shot's text area and the typeset ink; empty = nothing."""
+    im = Image.open(shot).convert("RGB")
+    x0, y0, x1, y1 = AREA[name]
+    got = {(x, y) for y in range(y0, y1) for x in range(x0, x1) if min(im.getpixel((x, y))) >= INK[name]}
+    want = expected(name, text, limit)
+    if got == want:
+        return ""
+    return f"{len(want - got)} pixels missing, {len(got - want)} extra, first at {min(got ^ want)}"
 
 
 def run(job, rom, out):
@@ -46,20 +103,36 @@ def main():
     ap.add_argument("--out", default="work/qa/view")
     ap.add_argument("--only", choices=list(BLOCK))
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--torture", action="store_true")
+    ap.add_argument("--no-check", action="store_true")
     a = ap.parse_args()
-    out = (ROOT / a.out).resolve()
+    out, override = (ROOT / a.out).resolve(), {}
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("*.png"):
-        old.unlink()
+    if a.torture:
+        override, a.rom = torture(), out / "torture.sfc"
+        a.rom.write_bytes(build.build(override=override))
     counts = {name: len(ptrs) for name, _, ptrs in tables(ROM.read_bytes())}
-    jobs = [(t, lo, min(lo + n, counts[t]) - 1) for t, n in BLOCK.items() if a.only in (None, t) for lo in range(0, counts[t], n)]
+    if a.only:
+        counts = {a.only: counts[a.only]}
+    if a.torture:  # only the strings that were replaced
+        counts = {name: sum(i.startswith(name) for i in override) for name in counts}
+    for old in (p for name in counts for p in out.glob(f"{name}_*.png")):
+        old.unlink()
+    jobs = [(t, lo, min(lo + BLOCK[t], n) - 1) for t, n in counts.items() for lo in range(0, n, BLOCK[t])]
     with ThreadPoolExecutor(a.jobs) as ex:
         missing = [m for ms in ex.map(lambda j: run(j, (ROOT / a.rom).resolve(), out), jobs) for m in ms]
-    total = sum(hi - lo + 1 for _, lo, hi in jobs)
+    total = sum(counts.values())
     print(f"{total - len(missing)}/{total} strings shown -> {out}")
-    for m in missing:
-        print("MISS", m)
-    return 1 if missing else 0
+    bad = []
+    if not a.no_check:
+        limit = textgfx.limits()
+        for _, name, slots, _, text in textgfx.texts(override):
+            shots = [out / f"{name}_{i:02d}.png" for i in slots if i < counts.get(name, 0)]
+            bad += [f"{s.stem}: {w}" for s in shots if s.exists() and (w := wrong(s, name, text, limit[name]))]
+        print(f"{total - len(missing) - len(bad)} match the typeset text pixel for pixel")
+    for m in missing + bad:
+        print("MISS" if m in missing else "WRONG", m)
+    return 1 if missing or bad else 0
 
 
 if __name__ == "__main__":

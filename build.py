@@ -1,8 +1,11 @@
 """build.py: check the dump, then write build/natsuki_crisis_battle_en.sfc.
 
-Text comes from script/ (tools/extract.py); a string without English keeps its Japanese. No LZSS block is edited yet; a block nobody edits keeps the dump's bytes,
-which tools/lz.py would reproduce anyway (tests/test_identity.py packs all of them).
+    python -X utf8 build.py [--out ROM] [--qa ID=TEXT]...     --qa: put a test line in one string (| breaks the line)
+
+Text comes from script/ (tools/extract.py); a string without English shows its id and filler (tools/textgfx.py). No LZSS block is
+edited yet; a block nobody edits keeps the dump's bytes, which tools/lz.py would reproduce anyway (tests/test_identity.py packs all).
 """
+import argparse
 import sys
 from pathlib import Path
 
@@ -10,21 +13,32 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
 import check_rom  # noqa: E402
 import extract  # noqa: E402
+import insert  # noqa: E402
 import repack  # noqa: E402
 
 ROM = ROOT / "rom" / "Natsuki Crisis Battle (Japan).sfc"
 OUT = ROOT / "build" / "natsuki_crisis_battle_en.sfc"
 
 
-def build(field="en"):
-    """The ROM with the text of `field` in script/*.json; "jp" gives the original ROM back."""
+def build(field="en", override=None):
+    """The English ROM; "jp" encodes the Japanese of script/*.json for the original engine and gives the original ROM back."""
     check_rom.check()
     rom = ROM.read_bytes()
-    return repack.repack(rom, extract.load(field), repack.text_ranges(rom), blocks={})
+    if field == "jp":
+        return repack.repack(rom, extract.load(field), repack.text_ranges(rom), blocks={})
+    return insert.assemble(insert.text(rom, override))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--qa", action="append", default=[], metavar="ID=TEXT")
+    a = ap.parse_args()
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.unlink(missing_ok=True)  # a failed build must not leave a stale ROM
+    a.out.write_bytes(build(override=dict(q.split("=", 1) for q in a.qa)))
+    print(f"wrote {a.out}")
 
 
 if __name__ == "__main__":
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.unlink(missing_ok=True)  # a failed build must not leave a stale ROM
-    OUT.write_bytes(build())
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    main()

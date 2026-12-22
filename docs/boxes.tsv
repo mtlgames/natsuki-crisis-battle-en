@@ -1,0 +1,7 @@
+# Text boxes, one row per table. line_max = widest line in pixels (tools/textgfx.py reads it), measured with a line of exactly that width.
+# shot = that line in the game; tools/viewer.py --torture makes it and compares its pixels.
+# group	wrap	line_max	shot	note
+cutscene	px	232	work/qa/torture/cutscene_01.png	2 lines, x 16-247; line 2 hangs under the first word after "Speaker: ", so it has that much less; 28, 29, 31, 32, 34 one line only
+card	px	144	work/qa/torture/card_06.png	1 line, centred on the screen
+edit	px	92	work/qa/torture/edit_06.png	1 line, x 164-255, right of "STEP nn"; stay under 84 where possible, a TV may hide the last pixels
+battle	px	200	work/qa/torture/battle_01.png	2 lines, x 28-227; line 2 hangs like a cutscene's
