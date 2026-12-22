@@ -1,8 +1,9 @@
-"""Decode every known string table of the original ROM (recon view; phase 4 turns this into script/).
+"""The game's two text codecs and its string tables (tools/extract.py turns them into script/).
 
     python -X utf8 tools/textdump.py [OUT.tsv]     table, index, pointer, bytes used, text
 <XX>/<XXXX> marks a code the table does not name; "/" would be ambiguous, so a line break prints as |.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -39,6 +40,32 @@ def dec8(rom, at):
         at += 1
     return "".join(out), at + 1
 
+
+def codes(table, breaks, width):
+    """{character or <code>: bytes}, the inverse of a decoder's lookups."""
+    enc = {v: k for k, v in table.items()}
+    assert len(enc) == len(table), "two codes share a character: decoding would lose which"
+    return enc | breaks | {"width": width}
+
+
+E16 = codes(T16, {"|": b"\xfe\xff"}, 2)
+E8 = codes(T8, {v: bytes([k]) for k, v in CTRL8.items()}, 1)
+
+
+def encode(text, enc):
+    """Bytes of a decoded string, end code included."""
+    out = bytearray()
+    for tok in re.findall(r"<[0-9A-F]{2,4}>|.", text, re.S):
+        if tok in enc:
+            out += enc[tok]
+        elif len(tok) == 2 + 2 * enc["width"]:
+            out += int(tok[1:-1], 16).to_bytes(enc["width"], "little")
+        else:
+            raise ValueError(f"no code for {tok!r} in {text!r}")
+    return bytes(out) + b"\xff" * enc["width"]
+
+
+ENC = {dec16: E16, dec8: E8}
 
 # (name, decoder, pointer table offset, count, pointer bytes): docs/re/text.md
 TABLES = [

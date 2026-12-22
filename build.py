@@ -1,6 +1,6 @@
 """build.py: check the dump, then write build/natsuki_crisis_battle_en.sfc.
 
-Unpacks the string tables and packs them again. No LZSS block is edited yet; a block nobody edits keeps the dump's bytes,
+Text comes from script/ (tools/extract.py); a string without English keeps its Japanese. No LZSS block is edited yet; a block nobody edits keeps the dump's bytes,
 which tools/lz.py would reproduce anyway (tests/test_identity.py packs all of them).
 """
 import sys
@@ -9,16 +9,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
 import check_rom  # noqa: E402
+import extract  # noqa: E402
 import repack  # noqa: E402
 
 ROM = ROOT / "rom" / "Natsuki Crisis Battle (Japan).sfc"
 OUT = ROOT / "build" / "natsuki_crisis_battle_en.sfc"
 
 
-def build():
+def build(field="en"):
+    """The ROM with the text of `field` in script/*.json; "jp" gives the original ROM back."""
     check_rom.check()
     rom = ROM.read_bytes()
-    return repack.repack(rom, repack.unpack_texts(rom), repack.text_ranges(rom), blocks={})
+    return repack.repack(rom, extract.load(field), repack.text_ranges(rom), blocks={})
 
 
 if __name__ == "__main__":

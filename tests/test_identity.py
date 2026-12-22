@@ -29,7 +29,7 @@ def test_identity():
 
 
 def test_build_is_identical():
-    assert build.build() == build.ROM.read_bytes()
+    assert build.build("jp") == build.ROM.read_bytes()
 
 
 def test_repack_refuses_overflow():

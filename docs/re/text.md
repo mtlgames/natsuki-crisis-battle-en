@@ -19,8 +19,23 @@ No gaps inside any range. なつき and 本堂 occur nowhere else in the ROM in 
 - `edit` is a two-level table: `$C3:399E` holds 11 16-bit pointers (one per character id `$125D`) into the pointer list at `$C3:39B4`;
   `$C3:31D2` holds each character's entry count. Which entries sit in which list: **guess** (same strings repeat per character).
 - Each cutscene loads its own base into the table: `LDX #base / STX $1232 / LDA #$C2 / STA $1234` (20 sites, `026587`..`0295FD`).
+  First string of each scene: `SCENE_BASE` in `tools/extract.py` (each site matched to the init routine it sits in; the speakers
+  agree with the scene list in `modes.md`). The message index `$122C` counts from that base.
 - `battle` lines are called from 10 conversation scripts, 16-bit pointers at `031A01`, data `031A15-031B00`; `$1580 & 15` picks one
-  (`$C3:0C0D`). Script bytes mix waits, animation and line numbers: **op format not decoded** (guess: a line op carries the line index).
+  (`$C3:0C0D`). Op lengths - verified (all 10 scripts walk to their exact end and name lines 0-21 once each, in order:
+  `extract.conversations`): `00 line`, `02`-`05`, `07`, `08` one argument, `06` three, `FF` none. Meanings are a **guess**: `00` shows a
+  line, `FF` waits, `02 n` waits n frames, `03`/`04` set the pose of each speaker.
+
+## Script files
+
+`script/<table>.json`, written by `tools/extract.py` (fields in its docstring), one entry per unique string: 34 + 7 + 19 + 22 = 82.
+`credits` is not extracted (already in Latin letters). `build.py` encodes `en`, or `jp` where `en` is empty.
+
+**No other Japanese text** - scanned 2026-12-22: the raw ROM without these ranges and all 223 unpacked blocks (as stored and in VRAM
+order), for 40 names and words in both encodings and as BG tilemaps, plus every run of known codes that ends in a terminator. The only
+hits were counting tables and tile data. `tests/test_extract.py` keeps the part of the scan that has no false hits. Not covered: text
+built by code from immediates; the marker build tour (phase 5) would show it. The hits at `02107B` and `021692` are English
+("BATTLE", "COM LEVEL", "TIME"; "AN INTRUDER", "YOUR SELECTION").
 
 ## 16x16 engine - verified (disassembly + trace)
 
