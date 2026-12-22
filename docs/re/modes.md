@@ -38,8 +38,35 @@ Modes 0 and 2 run, so phase 2 can lean on them.
 | 7 | Natsuki and Yanagisawa at graduation | 20 | Hondo |
 | 8 | Yanagisawa, clash 4EX | 21 | Bigaro and Aki |
 | 9, 10 | empty (init does nothing) | 22 | Tsuguo |
-| 11 | candle, Natsuki, then staff roll (HYAKU cleared: guess) | 23, 24, 25 | Natsuki, Rina, Kandori in uniform |
+| 11 | HYAKU cleared: candle and the master, no text, then 15 | 23, 24, 25 | Natsuki, Rina, Kandori in uniform |
 | 12 | Kandori beaten, sunset | 26+ | not scenes |
 
-RAM seen in traces: `$1214` scene, `$122C` message index, `$1232` string table pointer, `$0912`/`$0A12` character ids (1P/2P: guess),
-`$1580` battle conversation.
+Scene 11 follows the 100th HYAKU win (`$C0:269C`) and goes on to 15. The HYAKU endings (15-22) run for a fixed time: a line longer than
+the original at 8 frames a character is cut off (seen: scene 15 stopped before the end of string 0). **Phase 5 must check this.**
+
+## RAM - verified by the warps in `tools/debug/warp.lua`
+
+`$08D4`/`$08D6` change before a mode's init runs; the idle spin at `$C0:01AD` runs only after it.
+
+| Address | What |
+|---|---|
+| `$1214` | cutscene id; also the "CLASH n" card (0-8; card string index = `$1214` + 1, so string 0 is never shown) |
+| `$122B`, `$122C`, `$1232` | message state (16x16 engine), message index, 24-bit string table pointer |
+| `$1242` | frames to the next character (8; 1 while A is held) |
+| `$1259` | bit 0: the extra characters are unlocked; bit 1: character select for HYAKU |
+| `$125D` | EDIT character (0-10); Right adds one |
+| `$124C` | continue: 9 minus the digit; 10 = game over; `$1217` 8 = game over sign on screen |
+| `$1580` | conversation 0-9 (mode 6); bit 7: staff roll (`80`), "this is not the true last scene" (`81`) |
+| `$15B6`-`$15B9` | speech box: state, position, line number, map offset |
+| `$0F5B` | fight type: 0 VS, 1 story, 2 HYAKU, 3 demo |
+| `$0F5A` | clash number 0-9: fighters and stage from `$C0:2AE3`, 3 bytes each |
+| `$0912`, `$0A12` | character, 1P and 2P; `$090F`, `$0A0F` bit 0: played by the computer |
+| `$095F`, `$0A5F` | life, `0100` = full, negative = out; the KO counts only with bit 1 of `$0911`/`$0A11` (just hit) set |
+| `$0F59`, `$0F60`, `$0F65` | stage, HYAKU wins, round (0-2, 3 = overtime) |
+| `$0F63`, `$0F64` | time left (frames, seconds: guess) |
+| `$0F69` | fight state: 0 fighting, 1-2 knocked out, 6 round call, 7 result call, 8 bonus count, 12 HYAKU call, 13 HYAKU count, 17 HYAKU password |
+| `$0F7E` | lettering step inside states 7, 8 and 13 |
+
+Character ids: 0 Natsuki, 1 Rina, 2-7 the other fighters, 8-10 the extra ones, 11 the disciple of HYAKU
+(門下生) in a fight and Kocho (the principal, can't be picked: "使用不可") on the select screen.
+`win_00`-`win_11` show each name.

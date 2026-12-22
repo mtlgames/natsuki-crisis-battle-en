@@ -8,7 +8,7 @@ decodes every table below; `tests/test_recon.py` holds the anchors. Offsets are 
 | Table | Pointers | Count | Strings | Encoding | Shown |
 |---|---|---|---|---|---|
 | cutscene | `025DB2`, 24-bit | 35 (34 unique, 20 = 22) | `02B557-02BB45` | 16x16 | under the story and ending pictures (mode 8) |
-| card | `026385`, 24-bit | 10 (7 unique) | `0263A3-02644B` | 16x16 | "なつき VS 本堂" card, index = `$1214` (`$C2:6230`) |
+| card | `026385`, 24-bit | 10 (7 unique) | `0263A3-02644B` | 16x16 | "なつき VS 本堂" card, index = `$1214` + 1 (`$C2:6230`) |
 | edit | `0339B4`, 24-bit | 71 (19 unique) | `033A89-033B6D` | 16x16 | EDIT mode move labels, 6 cells each (近パンチ弱) |
 | battle | `0319D5`, 16-bit in bank `$C3` | 22 | `031C5D-031EE0` | 8x8 | speech boxes before a story fight |
 | credits | `031B1F`, 16-bit in bank `$C3` | 74 | `032387-032798` | A = `01`, space `00`, `2A` rule | staff roll: **already in Latin letters**, nothing to translate |

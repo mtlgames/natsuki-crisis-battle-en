@@ -7,7 +7,9 @@ Hooks: `git config core.hooksPath tools/hooks` (pre-commit runs the check).
 - Build:    `python -X utf8 build.py`        -> build/natsuki_crisis_battle_en.sfc (checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skillrun.py emu.py build/natsuki_crisis_battle_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
-- Warp:     `python -X utf8 tools/skillrun.py emu.py build/natsuki_crisis_battle_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 900 --sheet` (written in phase 2; scenes: `tools/debug/scenes.tsv`; never ask the user to play to a scene)
+- Warp:     `python -X utf8 tools/skillrun.py emu.py build/natsuki_crisis_battle_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 2400` (scenes: `tools/debug/scenes.tsv`; ends on the proof shot, `--var STAY=1` runs on; never ask the user to play to a scene)
+- States:   `python -X utf8 tools/skillrun.py scene_states.py regen tools/debug/scenes.tsv --rom build/natsuki_crisis_battle_en.sfc --warp tools/debug/warp.lua --out work/states --jobs 8` (after code, font or graphics changes)
+- Strings:  `python -X utf8 tools/viewer.py [--only battle]` -> work/qa/view/ (every string id in its own box, one shot each)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
