@@ -1,6 +1,7 @@
 -- Debug warp: from a cold boot, jump to one scene of tools/debug/scenes.tsv.
 --   emu.py ROM --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='cut_03'" --frames 1200 --sheet
---   options, each --var NAME=1: GOD (1P life stays full), STAY (run on after the scene is reached), TRACE (log state changes),
+--   options, each --var NAME=1: GOD (1P can't be beaten), WEAK (one hit beats 2P), LOSE (one hit
+--   beats 1P), WINS=n (HYAKU: at least n wins; without a SCENE these are the playtest cheats, docs/playtester-brief.md), STAY (run on after the scene is reached), TRACE (log state changes),
 --   TRAP (original ROM only: fail when free space is read)
 -- A scene is: the mode to enter with the RAM it reads (enter), pokes and presses on the way (steps), and the RAM or code
 -- event that proves the screen is up (goal). `hold` frames after the goal the run ends, so the last frame is the proof shot.
@@ -154,7 +155,13 @@ L.on_frame(function(n)
       if seen[a] ~= r8(a) then seen[a] = r8(a); L.log(("f%d $%04X=%02X typed %d/%d"):format(n, a, seen[a], typed16, typed8)) end
     end
   end
-  if GOD and inMode == 1 then w16(HP1, 0x100) end
+  if inMode == 1 and r8(FIGHT) == 0 then
+    local function cap(a) if r16(a) > 1 and r16(a) < 0x8000 then w16(a, 1) end end
+    if GOD and (r16(HP1) < 0x60 or r16(HP1) >= 0x8000) then w16(HP1, 0x60) end
+    if WEAK then cap(HP2) end
+    if LOSE then cap(HP1) end
+    if WINS and r8(WINS100) < WINS then w8(WINS100, WINS) end
+  end
   if not s then return end
   if step == 0 then
     if inMode == 3 then s.enter(); step, inMode, typed16, typed8 = 1, nil, 0, 0; L.log("WARP " .. SCENE .. " frame " .. n) end

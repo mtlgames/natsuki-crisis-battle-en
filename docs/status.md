@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release: not started. Phase 8 passed 2026-12-23 on the current build.
+- **Phase:** 9. Release: passed 2026-12-23. `release/NatsukiCrisisBattle_EN_v1.0.zip` is built and verified, not published.
 - **Done:** Phase 0 (setup). Phase 1 (recon): `docs/re/README.md` indexes the notes. No earlier translation found.
   Phase 2 (debug tool): `tools/debug/warp.lua` reaches 124 scenes from a cold boot (`tools/debug/scenes.tsv`), states and proof shots
   in `work/states/`. Commands are in `AGENTS.md`.
@@ -21,10 +21,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (random salt), cutscene 3 ending sooner (`work/qa/verdicts/recheck_1.tsv`, reasons in `docs/visual-qa-brief.md`).
 - **Tools added:** `tools/batches.py` (lint, check, `fix FILE` for corrections), `tools/story_review.py` (re-reviews the chapters whose text changed;
   run it after every script edit), `tools/shots.py SCENE.. [--jp] [--dump]` (proof shots), `tools/debug/ppumap.py` (which tile sits where).
-- **Next:** Phase 9: `tools/release.py` from the skill's `assets/release.py`, agent playtest of every chapter on the release candidate (`docs/bugs.md`), README with
-  the base ROM hashes, 4 screenshots. The build is final unless the playtest finds something; after a change run the QA round in `AGENTS.md` (unchanged pixels keep
-  their verdicts). Stress saves do not apply (no SRAM). Fights were only seen in forced scenes, never played through: the playtest covers that. `win_11` says "YANAGISAWA WINS" over the HUD name "Disciple": the original's own table
-  (`$C0:DE5B`) does that, not a bug.
+  Phase 9 (release): `tools/release.py` runs every gate, makes the BPS, re-applies it and zips it with `docs/README.release.txt`. Agents played every story clash
+  incl. 4EX, all three story endings, HYAKU to 100 wins, passwords, losing, VS, EDIT and the demo loop on `efee45d1` (`docs/bugs.md`, every line fixed or ruled).
+  After it only three lines changed (`cutscene_00`, `battle_08`, `battle_13`): re-toured, reviewed, timed, not played through again. Story branches: `docs/re/modes.md`.
+- **Next:** the user plays it, then decides on publishing (`gh release create` only when they ask). After a change run the QA round in `AGENTS.md`
+  (unchanged pixels keep their verdicts), then `tools/release.py`. Not played by an agent: a 2P match, a close fight without cheats, the HYAKU endings other than
+  Endo's (all toured as scenes). `win_11` says "YANAGISAWA WINS" over the HUD name "Disciple": the original's own table (`$C0:DE5B`) does that, not a bug.
 - **Timing:** scenes that move on with their animation cut long text off (`docs/re/modes.md`). Two full lines are safe everywhere but in
   `cutscene_28`, `29`, `31`, `32`, `34`: one line, the build refuses two. `tools/viewer.py` can't see this (it shows all strings in one scene); `tools/texttime.py` does. A line can also be too short: `cutscene_33` has two lines on purpose.
 - **Open bugs:** none.

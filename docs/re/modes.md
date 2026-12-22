@@ -50,6 +50,10 @@ Rina's wink (16, 24), which cut them off at 4. Exceptions: the strings of scenes
 Too short is a fault too: 256 frames after a line is complete the text engine starts the next one by itself. Scene 22 starts its second line at
 frame 566 of the warp run, so a first line complete before 310 makes the second appear early and start again (a flicker). `check.py --full` plays the real script for this.
 
+**Story branches** (`$C0:299B`, by `$0F5A`; next cutscene from `$C0:2A1A`): losing clash 3 (Kandori, card "CLASH 4") gives no continue but clash 4
+(Yanagisawa, "4EX", scene 8), then clash 5 (Kandori again, conversation 9), then clash 6. Losing any other fight: continue screen, and `$0F5D` bit 0 is set.
+After clash 8 (Kandori's rematch): bit 0 set = ending scene 12, clear = clash 9 (Yanagisawa, scene 7). Clash 9 won = ending 14, lost = ending 13.
+
 ## RAM - verified by the warps in `tools/debug/warp.lua`
 
 `$08D4`/`$08D6` change before a mode's init runs; the idle spin at `$C0:01AD` runs only after it.

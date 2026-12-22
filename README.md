@@ -9,17 +9,29 @@ no game data you can play; you need your own dump of the Japanese game.
 **Found a bug?** [Report it](../../issues/new/choose): untranslated text, typos, overflow, crashes. Attaching a savestate
 helps most.
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/01-cutscene.png" alt="Cutscene" width="49%">
+  <img src="docs/screenshots/02-speech-box.png" alt="Speech box before a fight" width="49%">
+  <img src="docs/screenshots/03-fight.png" alt="Result call after a fight" width="49%">
+  <img src="docs/screenshots/04-edit.png" alt="EDIT mode" width="49%">
+</p>
+
 ## Translation status
 
 | Part | Status |
 |---|---|
-| <Dialogue / story> | <Translated> |
-| <Menus, items, skills, system messages> | <Translated> |
-| <Title screen, logos, graphics with text> | <Translated / Left in Japanese> |
-| <Name entry> | <Translated / Japanese kana only> |
-| <Songs, voiced lines, credits roll> | <Left in Japanese> |
+| Story mode: cutscenes, "CLASH" cards, speech boxes, all three endings | Translated |
+| HYAKU mode (100 opponents): calls and all eight endings | Translated |
+| EDIT mode attack labels | Translated |
+| Fight lettering (round and result calls, fighter names), continue and game over screens, power-on notice, signs and banners | Translated |
+| Title logo, and the same logo as a faint background pattern | Left in Japanese: there is no official English logo, and the original has NATSUKI CRISIS BATTLE under it |
+| Menus, options, passwords, staff roll | Already English in the original, left with its spelling |
+| Sound, voice samples included | Untouched |
 
-Known issues: <none known / see [Issues](../../issues)>.
+Known issues: none known, see [Issues](../../issues). Tested in Mesen (MesenCE), not on real hardware. Start from a fresh boot: save states made
+with the Japanese game carry the old text and graphics.
 
 ## What's here
 
@@ -44,8 +56,8 @@ Japanese game.
 git clone https://github.com/mtlgames/natsuki-crisis-battle-en
 cd natsuki-crisis-battle-en
 # copy your dump to: rom/Natsuki Crisis Battle (Japan).sfc
-#   (2,621,440 bytes, no copier header, SHA-1 ce568cc556bd293866452b338ab746ab517d15df;
-#   the build refuses any other dump, see rom.sha1)
+#   (2,621,440 bytes, no copier header, CRC32 97727818, MD5 a6d7097e5b3720707c9bc2c3ffb846be,
+#   SHA-1 ce568cc556bd293866452b338ab746ab517d15df; the build refuses any other dump, see rom.sha1)
 python -X utf8 build.py                                # -> build/natsuki_crisis_battle_en.sfc
 python -X utf8 tools/check.py                          # tests + text lint
 ```
@@ -67,5 +79,6 @@ Digital Equipment Corporation. Adobe is a trademark of Adobe Systems Incorporate
 Permission to use, copy, modify, distribute and sell this software and its documentation for any purpose and without fee is hereby
 granted, provided that the above copyright notices appear in all copies and that both those copyright notices and this permission
 notice appear in supporting documentation (full text, with the disclaimer: `fonts/COPYING.adobe-75dpi`).
+The fight calls and the game over screen are drawn with Knewave by Tyler Finck, SIL Open Font License 1.1 (`fonts/OFL-Knewave.txt`).
 
 The translation was made with extensive AI assistance (Claude by Anthropic). Corrections are very welcome.

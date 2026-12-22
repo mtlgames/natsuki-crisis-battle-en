@@ -6,11 +6,12 @@ other on the same lines, so a new Minor on a line ruled here needs a new reason.
 
 ## Taken
 - [x] `battle_03`, `05`, `06`, `09`, `12`, `14`, `17`, `21`, `cutscene_03`, `12`, `13`, `14`, `28`: reworded in phase 6.
-- [x] `battle_13` - どうしてほしい asks what she wants, and "what'll it be" sounded like a bartender: now "Well, what's your pleasure,|Natsuki Kisumi?"
+- [x] `battle_13` - どうしてほしい asks what she wants, and "what'll it be" sounded like a bartender, as did "what's your pleasure": now "Now, how would you like to lose,|Natsuki Kisumi?"
 - [x] `battle_16` - "Come on" was too casual for Yanagisawa: now "Come, Kisumi!!"
 - [x] `battle_18` - "useless until" turned encouragement into a put-down: now "Any technique has value|once you can use it freely!"; `battle_21` still calls back to it.
 - [x] `battle_20` - こりもせず had lost its scorn: now "You never learn."
-- [x] `cutscene_00` - 言いよる (the girls chase him) must stay, it sets up `cutscene_01`: now "Girls chase me, I win them,|and it's always the same..."
+- [x] `cutscene_00` - 言いよる (the girls chase him) must stay, it sets up `cutscene_01`. Reworded after the playtest ("Girls chase me, I win them" was stilted
+  and lost "no matter how many"): now "However many girls fall for me,|it's always the same..."; he goes on "I'll make you fall for me".
 - [x] `cutscene_05` - ！？ maps to `!?`: now "What is your name!?"
 - [x] `cutscene_17` - "yours alone" overstated 自分自身の: now "to call your own!!"
 - [x] `cutscene_18` - "Can't we fight anymore?" could mean "are we not allowed to": now "Will we never fight again?"
@@ -36,5 +37,10 @@ other on the same lines, so a new Minor on a line ruled here needs a new reason.
 - [x] Widths of `battle_00`, `06`, `09`, `13`, `18`, `21`: counted in characters by the reviewer; the build measures pixels and stops on a line that does not fit.
 - [x] `cutscene_22` missing from the chapters: it repeats `cutscene_20` in the original and takes its English from there (scenes 13 and 14).
 - [x] Round 4 (`cutscene_00`, `cutscene_20`, `battle_13`, `battle_18`, `battle_20`): each suggestion goes back to a wording an earlier round
-  rejected ("However many girls", "He's really gone", "how do you want it", "useless until", "Back for more"). All chapters are ok; the text is final.
+  rejected ("However many girls", "He's really gone", "how do you want it", "useless until", "Back for more"). All chapters are ok.
+- [x] Round 5, after the playtest: `battle_06` - "I'll never forgive you!!": the calque of ゆるさない; the current line is the same threat in natural English.
+  `battle_20` - "Back for more?": rejected in round 4.
+- [x] Round 6, verdict ok, the text is final: `battle_13` - "what shall I do to you": he asks what she wants (round 1), and "how would you like to lose" is a threat.
+  `battle_18` - "No technique has value until": the put-down round 1 took out. `battle_20` - as in round 5. `battle_07` - "Help me": "Please" begs just as well.
+  `cutscene_00` - "I win over": drops that the girls come to him; "fall for me" twice in a row is on purpose, Natsuki is the one who has not.
 - [x] `cutscene_21` - "I wish he'd taught me more": ほしい is present tense, she still wants to learn from him.

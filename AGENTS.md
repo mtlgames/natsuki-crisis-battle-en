@@ -16,7 +16,8 @@ Hooks: `git config core.hooksPath tools/hooks` (pre-commit runs the check).
 - Script:   `python -X utf8 tools/batches.py lint`, corrections with `fix FILE` (id<TAB>English), then `python -X utf8 tools/story_review.py` (reviews the chapters that changed)
 - Test line: `python -X utf8 build.py --out work/qa/t.sfc --qa "battle_00=<F2>Hondo: ...|..."`
 - Fit:      `python -X utf8 tools/textgfx.py` then `python -X utf8 tools/skillrun.py boxes.py work/boxes_text.tsv docs/boxes.tsv` (widths in `docs/boxes.tsv`; the build stops on a line that does not fit)
-- Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; patch + verify; never publish without the user)
+- Release:  `python -X utf8 tools/release.py --version X.Y` -> release/ (every gate, patch, re-apply, zip; `--force` overwrites; never publish without the user)
+- Playtest: `tools/skillrun.py play.py work/playtest/NAME --rom ROM --script tools/debug/warp.lua --var GOD=1 --var WEAK=1`, brief `docs/playtester-brief.md`, reports in `docs/bugs.md`
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths

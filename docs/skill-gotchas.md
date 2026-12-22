@@ -19,4 +19,7 @@ One line each: the reference file it belongs in, then the fact.
 - `references/emulator-qa.md` §Visual QA: 2x2 pages of 256-pixel frames came back "unreadable" once paired with the original (the pair passes 2000 px and is scaled down). One SNES frame per sheet reads well.
 - `references/graphics.md` §Edit: English lettering is wider than the Japanese; on SNES, sprites on the lines of a fighter also hit the 34-tiles-a-line limit and parts of him vanish. Move the call off his lines.
 - `references/graphics.md` §Edit: fixed-cell labels used on both sides of the screen (1P and 2P names) need a left-aligned and a right-aligned copy.
+- `references/emulator-qa.md` §Agent playtest: read the story's branch code before dispatch. A playtester who always wins never sees the routes behind a loss or a continue (here 2 of 3 endings).
+- `references/emulator-qa.md` §Agent playtest: a "one hit wins" cheat must hold life at 1; at 8 a normal hit (5) never knocked out.
+- `references/pipeline.md` §Release: the phase-9 check in `status.json` needs `--force`, else its re-run stops at the existing zip.
 - `references/graphics.md` §Survey: forcing every list entry (EDIT steps, the locked character) found a drawn sign and a stamped portrait that the tour missed.
