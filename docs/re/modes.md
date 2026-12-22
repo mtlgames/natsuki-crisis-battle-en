@@ -47,6 +47,8 @@ text engine (`$C2:5B5E`) only in the states where an animation runs; when it end
 The English engine types 8 pixels in 3 frames (the Japanese: 4), enough for two lines as wide as the box in every scene, also
 Rina's wink (16, 24), which cut them off at 4. Exceptions: the strings of scenes 19 and 21 and the second one of 22 get one line (`ONE_LINE` in `tools/textgfx.py`).
 `tools/texttime.py` plays all 23 scenes and 10 conversations with the longest text and fails on a cut or on a line gone within 80 frames.
+Too short is a fault too: 256 frames after a line is complete the text engine starts the next one by itself. Scene 22 starts its second line at
+frame 566 of the warp run, so a first line complete before 310 makes the second appear early and start again (a flicker). `check.py --full` plays the real script for this.
 
 ## RAM - verified by the warps in `tools/debug/warp.lua`
 

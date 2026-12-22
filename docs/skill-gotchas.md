@@ -12,4 +12,7 @@ One line each: the reference file it belongs in, then the fact.
 - `references/platform-snes.md` §Assemblers: asar 1.91 evaluates `$2002+3*26` as `($2002+3)*26` also in `adc.w #` operands; parenthesise.
 - `references/emulator-qa.md` §Debug tool: a Lua exec hook on the main loop's idle spin fires thousands of times a frame; hook the instruction that leaves the spin.
 - `references/emulator-qa.md` §Hooks: read callbacks on `snesPrgRom` see DMA reads and every bank mirror, so one hook traps "free" ROM ranges.
+- `references/pipeline.md` §Checks: play the timed scenes with the real script too, not only with the longest text. A line much shorter than the Japanese can finish so early that the engine's own auto-advance beats the scene's, and the next line starts twice.
+- `scripts/bps.py snes-checksum`: the plain sum is wrong for a 20 Mbit ROM (2.5 MB: the last 4 Mbit count four times); `build.py checksum()` here has the rule, and the test is that it gives the original its own checksum back.
+- `references/translation.md` §Review: Minors never run dry. By round 4 the reviewers proposed wordings that round 1 had rejected; fix Critical/Important, take a Minor only for a new reason, then freeze the text.
 - `references/graphics.md` §Survey: forcing every list entry (EDIT steps, the locked character) found a drawn sign and a stamped portrait that the tour missed.

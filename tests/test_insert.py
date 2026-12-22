@@ -59,12 +59,42 @@ def test_loaders_reach_the_drawn_blocks(rom, en, drawn):
 
 def test_only_text_lettering_and_free_space_change(rom, en, drawn):
     packed = [(at, block.end) for at, block in drawn.items()] + [(site, site + 7) for at in drawn for site in lz.blocks(rom)[at]]
-    allowed = [*insert.FREE, *CODE, *CALLS, *packed, *repack.text_ranges(rom).values(), *((at, at + n * w) for _, _, at, n, w in textdump.TABLES)]
+    allowed = [(0xFFDC, 0xFFE0), *insert.FREE, *CODE, *CALLS, *packed, *repack.text_ranges(rom).values(), *((at, at + n * w) for _, _, at, n, w in textdump.TABLES)]
     diff = [i for i in range(len(rom)) if rom[i] != en[i]]
     assert len(en) == len(rom)
     assert not [f"{i:06X}" for i in diff if not any(a <= i < b for a, b in allowed)]
     for a, b in CODE[5], CODE[7]:
         assert rom[a:b] == b"\xff" * (b - a)
+
+
+def test_checksum(rom):
+    assert build.checksum(rom) == rom  # the rule gives the original's own checksum
+
+
+# Bytes that look like a jump into the middle of replaced code. Read one by one in the original: operands of SEP #$20, STX, BPL and LDA, or data.
+NO_JUMPS = {0x40F6, 0x6E7B, 0x71D0, 0x7252, 0x9285, 0xDDDC, 0xDE24, 0xDE68, 0xE05E, 0xE12B,
+            0x91D09, 0x9EDE0, 0xA466A, 0xCBB1E, 0xCC12E, 0xF0BE4, 0x12F048, 0x1A697A, 0x1CAF06, 0x1EC99F}
+
+
+def test_no_code_jumps_into_a_hook(rom):
+    found = set()
+    for a, b in CODE[1:5] + CODE[6:7] + CALLS[:5]:  # the rest is data or was free
+        bank = a & ~0xFFFF
+        for i in range(bank, bank + 0xFFFC):
+            rel, word = int.from_bytes(rom[i + 1:i + 2], "little", signed=True), int.from_bytes(rom[i + 1:i + 3], "little")
+            target = (i + 2 + rel if rom[i] & 0x1F == 0x10 or rom[i] == 0x80 else bank | (i + 3 + word & 0xFFFF) if rom[i] == 0x82
+                      else bank | word if rom[i] in (0x20, 0x4C) else 0)
+            if a < target < b and not a <= i < b:
+                found.add(i)
+        for low in range(a + 1, b):
+            for op in b"\x22\x5c":
+                for top in 0xC00000, 0x800000, 0:  # HiROM: the same byte in banks C0+, 80+ and 00+
+                    call = bytes([op]) + (top | low).to_bytes(3, "little")
+                    at = rom.find(call)
+                    while at >= 0:
+                        found.add(at)
+                        at = rom.find(call, at + 1)
+    assert not [f"{i:06X}" for i in sorted(found - NO_JUMPS)]
 
 
 def test_pointers_reach_the_typeset_records(en):

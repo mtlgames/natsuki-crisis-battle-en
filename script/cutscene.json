@@ -10,7 +10,7 @@
   ],
   "speaker": "本堂",
   "jp": "　本堂「言いよる女を何人モノ|　　　　　にしても同じ事だ…」",
-  "en": "Hondo: Girls hit on me, I make them|mine. It's always the same..."
+  "en": "Hondo: Girls chase me, I win them,|and it's always the same..."
  },
  {
   "id": "cutscene_01",
@@ -75,7 +75,7 @@
   ],
   "speaker": "神取",
   "jp": "　神取「きさま…|　　　　名は　なんと言う！？」",
-  "en": "Kandori: You...|Tell me your name!!"
+  "en": "Kandori: You...|What is your name!?"
  },
  {
   "id": "cutscene_06",
@@ -230,7 +230,7 @@
   ],
   "speaker": "柳澤",
   "jp": "　柳澤「貴澄！自分自身の|　　　　ワザを見いだせ！！」",
-  "en": "Yanagisawa: Kisumi! Find a technique|that's yours alone!!"
+  "en": "Yanagisawa: Kisumi! Find a technique|to call your own!!"
  },
  {
   "id": "cutscene_18",
@@ -243,7 +243,7 @@
   ],
   "speaker": "神取",
   "jp": "　神取「待って…|　　　　もう闘えないのか？」",
-  "en": "Kandori: Wait...|Can't we fight anymore?"
+  "en": "Kandori: Wait...|Will we never fight again?"
  },
  {
   "id": "cutscene_19",
@@ -256,7 +256,7 @@
   ],
   "speaker": "なつき",
   "jp": "　なつき「…これからが|　　　　　本当の戦いよ！！」",
-  "en": "Natsuki: ...The real battle|starts now!!"
+  "en": "Natsuki: ...The real fight|starts now!!"
  },
  {
   "id": "cutscene_20",
@@ -271,7 +271,7 @@
   ],
   "speaker": "リナ",
   "jp": "　リナ「行っちゃったよ|　　　　　　　柳澤先輩…」",
-  "en": "Rina: He's really gone...|Yanagisawa-senpai..."
+  "en": "Rina: He up and left...|Yanagisawa-senpai..."
  },
  {
   "id": "cutscene_21",
@@ -349,7 +349,7 @@
   ],
   "speaker": "本堂",
   "jp": "　本堂「こまっちゃうよねボクを|　　　　　ねたむ男がおおくって」",
-  "en": "Hondo: It's tough, you know? So|many guys are jealous of me."
+  "en": "Hondo: It's tough, you know?|So many guys are jealous of me."
  },
  {
   "id": "cutscene_28",
@@ -375,7 +375,7 @@
   ],
   "speaker": "本堂",
   "jp": "　本堂「見てない、見てない」",
-  "en": "Hondo: Not watching, not watching."
+  "en": "Hondo: Nope, nope, not watching!"
  },
  {
   "id": "cutscene_30",
@@ -427,7 +427,7 @@
   ],
   "speaker": "女達",
   "jp": "　女達「ホントはカッコいいんだ」",
-  "en": "Girls: He's actually so handsome!"
+  "en": "Girls: Turns out he's actually|really handsome!"
  },
  {
   "id": "cutscene_34",

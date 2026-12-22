@@ -179,7 +179,7 @@
   ],
   "speaker": "つぐお",
   "jp": "<F2><F1>つぐお「さあ　どうしてほしい？…|　　　　　　　きすみ　なつき　くっくっくっく…」",
-  "en": "<F2>Tsuguo: Now, what'll it be...?|Natsuki Kisumi... Keh heh heh..."
+  "en": "<F2>Tsuguo: Well, what's your pleasure,|Natsuki Kisumi? Keh heh heh..."
  },
  {
   "id": "battle_14",
@@ -218,7 +218,7 @@
   ],
   "speaker": "やなぎさわ",
   "jp": "<F2><F0>やなぎさわ「こいっ　きすみ！！」",
-  "en": "<F2>Yanagisawa: Come on, Kisumi!!"
+  "en": "<F2>Yanagisawa: Come, Kisumi!!"
  },
  {
   "id": "battle_17",
@@ -244,7 +244,7 @@
   ],
   "speaker": "やなぎさわ",
   "jp": "<F2><F1>やなぎさわ「どんなワザでも　じゆうに|　　　　　　　　　つかえてこそ　いみがある！」",
-  "en": "<F2>Yanagisawa: Any technique is useless|until you can use it freely!"
+  "en": "<F2>Yanagisawa: Any technique has value|once you can use it freely!"
  },
  {
   "id": "battle_19",
@@ -270,7 +270,7 @@
   ],
   "speaker": "かんどり",
   "jp": "<F2><F1>かんどり「こりもせず　またでてきたか…|　　　　　　いつでもこいっ！！きすみ　なつき」",
-  "en": "<F2>Kandori: Back for more? Come at me|any time, Natsuki Kisumi!!"
+  "en": "<F2>Kandori: You never learn. Come at|me any time, Natsuki Kisumi!!"
  },
  {
   "id": "battle_21",

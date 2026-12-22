@@ -11,6 +11,7 @@ Read-only: no edits, no git, no subagents. Everything you need is in this prompt
 ## Hard limits (a suggested fix must respect them)
 - `|` breaks the line; at most 2 lines. `<F0>`-`<F3>` are codes, `<F2>`/`<F3>` must stay.
 - cutscene lines about 36 characters, battle lines about 33, both counted with the speaker label; line 2 is indented by the label's width.
+  The lines you see already passed the build's pixel check: do not report their length.
 - One line only: cutscene_28, 29, 31, 32, 34. EDIT labels: about 17 characters.
 - No abbreviations.
 

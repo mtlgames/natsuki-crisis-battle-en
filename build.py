@@ -33,7 +33,17 @@ def build(field="en", override=None):
     insert.text(rom, out, store, override)
     gfx.apply(rom, out, store)
     defines = letters.apply(rom, out, store)
-    return insert.assemble(insert.assemble(out, "text.asm", {}), "letters.asm", defines)
+    return checksum(insert.assemble(insert.assemble(out, "text.asm", {}), "letters.asm", defines))
+
+
+def checksum(rom):
+    """rom with a valid header checksum. 20 Mbit = 16 + 4: the last 4 Mbit count four times (mirrored)."""
+    rom = bytearray(rom)
+    assert len(rom) == 0x280000
+    rom[0xFFDC:0xFFE0] = b"\xff\xff\0\0"
+    total = sum(rom[:0x200000]) + 4 * sum(rom[0x200000:]) & 0xFFFF
+    rom[0xFFDC:0xFFE0] = (total ^ 0xFFFF).to_bytes(2, "little") + total.to_bytes(2, "little")
+    return bytes(rom)
 
 
 def main():

@@ -1,48 +1,40 @@
-- [ ] `battle_06` - あなたはゆるさない！！ - "I'll never forgive you!!" is the stock calque. She means Kandori won't get away with what happened to Rina. Suggested: `<F3>Natsuki: You're not getting|away with this!!`
-- [ ] `battle_14` - くるがいい！！ - "Come and get me!!" sounds playful, but Kandori is curt and commanding. Suggested: `<F2>Kandori: Come at me!!`
-- [ ] `battle_05` - こい！　きすみ　なつき！！ - "Come! Natsuki Kisumi!!" copies the JP punctuation and reads choppy. Suggested: `<F2>Kandori: Come, Natsuki Kisumi!!`
-- [ ] `cutscene_03` - こいつ…エラそうにしやがって！ - "Why, you..." is quaint for a street tough. Suggested: `Rina: You little...|Acting all high and mighty!`
-- [ ] `battle_17` - いっくぞお！！ - "Here I gooo!!" doesn't suit charging at an opponent, and it misses the echo of `battle_15` いくぞ / "Here I come!". Suggested: `<F3>Natsuki: Here I cooome!!`
-- [ ] `battle_21` - どんなワザだってじゆうにつかいこなせる - The meaning is fine and the "technique / master" callback to `battle_18` works, but the double negative blunts her triumphant last line. Suggested: `<F3>Natsuki: I won't lose! I've mastered|every technique there is!`
-- [ ] **Width:** line 2 of `battle_00`, `09`, `13`, `18` and `21` runs about 38-42 characters with the indent, against a guide of about 33. I only counted characters, so the build's fit check decides. No change needed if it passes.
-- [ ] `cutscene_20` - 行っちゃったよ 柳澤先輩… - 行っちゃった means he has already left, but "And there he goes..." has him still walking off. It is also a bit neutral for Rina. The line has to work in both endings, and this does. - `Rina: He's really gone...|Yanagisawa-senpai...`
-- [ ] `cutscene_21` - もっと教えてほしいのに - ほしい is present: Natsuki still wants to be taught. "I wanted" closes the matter and loses some of the ache of のに. - `Natsuki: I still have so far to go...|I wish he'd teach me more.` (line 1 unchanged, about 35 characters with label)
-- [ ] No issues: `cutscene_19`, `cutscene_23`. "Captain!!" lands as the payoff to Yanagisawa leaving, and nothing earlier in the chapter gives it away.
-- [ ] `cutscene_28` - 尚ちゃーん見てる！？ - The drawn-out ちゃーん is lost, so Endo's gushing voice goes neutral. The rulings keep stretched vowels, but the glossary row fixes 尚ちゃーん = Nao-chan, so this needs a controller ruling. - `Endo: Nao-chaaan, are you watching!?` (36 characters, one line; shorter: `Endo: Nao-chaaan, you watching!?`)
-- [ ] `cutscene_27` - こまっちゃうよね, a humblebrag to the listener - "What a bother" sounds annoyed and a bit stiff. The smug, chatty よね is lost. - `Hondo: It's tough, you know? So many|guys are jealous of me.` (line 1 is 36 characters)
-- [ ] `cutscene_33` - ホントはカッコいいんだ, the girls realise he is cool after all - "pretty cool" hedges the praise, which weakens the setup for Tsuguo's smug フッ. - `Girls: He's really cool after all!` (34 characters). カッコいい can also mean "handsome": check the scene art, and if the joke is his looks, use `Girls: He's actually really handsome!` (37 characters, so check the fit or break the line).
-- [ ] No change needed:
-- [ ] `cutscene_24`, `25`, `30`, `26`, `31`, `32` and `34` are accurate and in voice.
-- [ ] The 28/29 callback works (見てる / 見てない = "are you watching" / "Not watching, not watching"). Keep "watching" in both if 28 changes.
-- [ ] `edit_17` - 終了, "finish" - "End" is correct if it marks the end of the combo. If picking it closes the editor, it reads less clearly. I can't tell which from the text alone - keep "End", or use "Exit" if it leaves the editor.
-- [ ] `edit_11`, `edit_12` - 近/遠ダッシュ, near/far dash - these follow the glossary, but "Near Dash" and "Far Dash" are a bit stiff. It's also unclear whether 近/遠 means the range the dash is used from or the distance it covers - keep as is; "Near" and "Far" work for both.
-- [ ] Checks:
-- [ ] **Accuracy:** all 19 labels match the Japanese. No near/far, weak/strong or punch/kick swaps.
-- [ ] **Glossary:** Near, Far, Crouch, Weak, Strong, Charge and Delete are used as ruled. None of the terms to avoid appear.
-- [ ] **Consistency:** word order is the same throughout (range or stance, strength, attack). 屈 correctly has no strength, as in the Japanese.
-- [ ] **Length:** the longest is "Near Strong Punch" (`edit_02`) at 17 characters, right at the limit. No abbreviations.
-- [ ] **Not applicable:** voice, continuity and emotional beats, as these are menu labels with no speaker.
-- [ ] **cutscene_14** - so Senpai's graduating - "too" copies a softening も, so the player wonders who else is graduating - `Natsuki: So it's time for Senpai|to graduate...`
-- [ ] **cutscene_13** - I changed from the day I lost to you - "became a new woman" sounds like a makeover, off for curt Kandori - `Kandori: I have changed since|the day I lost to you!`
-- [ ] **battle_20** - never learn, do you; come any time - こいっ is lost, and "Any time" is too casual next to her "Come" (battle_05) and "Come at me" (battle_14) - `<F2>Kandori: Back for more? Come at me|any time, Natsuki Kisumi!!`
-- [ ] **battle_13** - what do you want done to you? - "how do you want it" reads as innuendo more than menace - `<F2>Tsuguo: Now, what'll it be...?|Natsuki Kisumi... Keh heh heh...`
-- [ ] **battle_03** - then I'll take you on - "let's do this" is generic for Rina - `<F2>Rina: If you wanna fight me that|bad, then you're on!`
-- [ ] **cutscene_05** - きさま, your name!? - "You there" sounds like hailing a stranger, not a hostile demand - `Kandori: You...|Tell me your name!!`
-- [ ] **battle_09** - I'll just crush you - meaning fine, but line 2 is about 40 characters with indent - `<F2>Endo: Natsukiii! Get in my way|and I'll just crush yooou!`
-- [ ] Width: battle_00, 06 and 18 also run about 38-39 against the nominal 33. My 18, 20 and 21 reach 34-36. I didn't run the fit check.
-- [ ] `cutscene_18` - 待って…もう闘えないのか？ - "Can't we fight anymore?" is a bit stiff, and could be read as "are we unable/not allowed to fight?". She fears this was their last bout, which is what Natsuki's reply answers. The softness is right (待って, not 待て). - `Wait...|Will we never fight again?` (35 characters with label)
-- [ ] `cutscene_20` - 行っちゃったよ柳澤先輩… - "He's really gone..." adds "really", and with the trailing name it leans towards mourning. He has only left. Rina is watching him go. - `There he goes...|Yanagisawa-senpai...`
-- [ ] `cutscene_21` - まだまだ未熟なのに… - Meaning and regret are right, but line 1 is 37 characters with label, against a limit of about 36. Keep it if the build's width check passes. - `I still have far to go...|I wish he'd teach me more.` (34 / 35)
-- [ ] No change needed: `cutscene_19` (strong answer to 18) and `cutscene_23` (payoff lands, no early reveal).
-- [ ] Note: `cutscene_22` isn't in this chapter file or the synopsis ids. It may be the repeat of Rina's line for scene 14 (not verified). If so, its EN must match `cutscene_20`, including any change made there.
-- [ ] `cutscene_27` - "It's a problem, so many men envy me" - meaning is right, but the break strands "So" at the end of line 1, and "It's tough, you know?" is a little plain for vain, smooth Hondo - suggested: `Hondo: It's such a bother, having|so many guys jealous of me.` (33 / 34 chars)
-- [ ] `cutscene_29` - "Not watching, not watching" - accurate, and echoes Endo's "watching", but close to a calque and flatter than whiny Hondo - suggested: `Hondo: Nope, nope, not watching!` (32 chars, one line)
-- [ ] `cutscene_33` - "He's really good-looking, actually" - "so" adds gushing; ホントは is more "turns out, underneath it all", which sets up Tsuguo's smug フッ - suggested: `Girls: He's actually really handsome!` (37 chars, so check fit) or `Girls: Turns out he's handsome!` (31 chars)
-- [ ] `cutscene_12` - "no more mornings will come for you" - EN accurate, but word order a bit calqued. Suggested: `Tsuguo: You will never see|another morning...`
-- [ ] `battle_12` - この うすらバカが / しれえい！！ - trailing "..." softens the insult, and the stretched しれえい is dropped (ruling: drawn-out vowels stay). Suggested: `<F2>Tsuguo: You witless fool!|Know your plaaace!!`
-- [ ] `battle_13` - どうしてほしい？ = "how would you like me to deal with you?" - "what'll it be" sounds like a shopkeeper, too casual for a superior, sinister voice. Suggested: `<F2>Tsuguo: Now, how do you want it?|Natsuki Kisumi... Keh heh heh...`
-- [ ] `battle_18` - "any technique has meaning only once you can use it freely" - EN logically right, but "useless" turns a teacher's encouragement into a put-down. Suggested: `<F2>Yanagisawa: Any technique has value|once you can use it freely!` Slightly wider than the current line, so check fit. Keep "any technique" and "use it freely": `battle_21` calls back to both.
-- [ ] `battle_18` - どんなワザでも自由に使えてこそ意味がある: any technique gains meaning once mastered. The logic is right, but the English turns it negative, and line 1 alone reads "Any technique is useless". Suggest `<F2>Yanagisawa: Any technique has meaning,|once you can use it freely!` This keeps "any technique" and "freely" for the callback in `battle_21`. If line 1 is too wide, move "meaning," to line 2.
-- [ ] `battle_13` - さあ どうしてほしい？: a menacing "what do you want me to do to you?" "What'll it be" sounds like a bartender, too casual for sinister, superior Tsuguo. Suggest `<F2>Tsuguo: Now, what shall I do to you?|Natsuki Kisumi... Keh heh heh...`
-- [ ] `cutscene_05` - 名はなんと言う！？: "Tell me your name!!" suits Kandori's commanding voice, but ！？ should map to `!?`. Suggest `Kandori: You...|What is your name!?`
-- [ ] `cutscene_17` - 自分自身のワザを見いだせ: "yours alone" slightly overstates "your own" (unique vs. personal). Optional: `Yanagisawa: Kisumi! Find a technique|to call your own!!`
+# Polish
+
+The reviewers' optional rewordings (Minors) and the ruling on each. `tools/story_review.py` adds new ones as `- [ ]`; `tools/check.py` fails until they are ticked.
+Rulings of 2026-12-23 (phase 7, three rounds). The full suggestions of the first round are in git (commit 9729bc8). Reviewers now contradict each
+other on the same lines, so a new Minor on a line ruled here needs a new reason.
+
+## Taken
+- [x] `battle_03`, `05`, `06`, `09`, `12`, `14`, `17`, `21`, `cutscene_03`, `12`, `13`, `14`, `28`: reworded in phase 6.
+- [x] `battle_13` - どうしてほしい asks what she wants, and "what'll it be" sounded like a bartender: now "Well, what's your pleasure,|Natsuki Kisumi?"
+- [x] `battle_16` - "Come on" was too casual for Yanagisawa: now "Come, Kisumi!!"
+- [x] `battle_18` - "useless until" turned encouragement into a put-down: now "Any technique has value|once you can use it freely!"; `battle_21` still calls back to it.
+- [x] `battle_20` - こりもせず had lost its scorn: now "You never learn."
+- [x] `cutscene_00` - 言いよる (the girls chase him) must stay, it sets up `cutscene_01`: now "Girls chase me, I win them,|and it's always the same..."
+- [x] `cutscene_05` - ！？ maps to `!?`: now "What is your name!?"
+- [x] `cutscene_17` - "yours alone" overstated 自分自身の: now "to call your own!!"
+- [x] `cutscene_18` - "Can't we fight anymore?" could mean "are we not allowed to": now "Will we never fight again?"
+- [x] `cutscene_19` - answers Kandori's "fight": now "The real fight|starts now!!"
+- [x] `cutscene_20` (also scene 14) - "He's really gone" and "left us" could read as a death: now "He up and left..."
+- [x] `cutscene_27` - the break stranded "So": now breaks after "It's tough, you know?"
+- [x] `cutscene_29` - flat calque: now "Nope, nope, not watching!"; "watching" still echoes `cutscene_28`.
+- [x] `cutscene_33` - ホントは...んだ, the girls find out: now "Turns out he's actually|really handsome!" (two lines on purpose, `docs/re/modes.md`)
+
+## Kept as it is
+- [x] `battle_13` - "how would you like it?": an earlier reviewer heard innuendo in that wording.
+- [x] `battle_18` - "once" for こそ: two reviewers call the change optional; the callback works.
+- [x] `battle_21` - "I'm not losing!": optional, the current line has the callback.
+- [x] `cutscene_18` - "Can't we fight again?", "Can we not fight anymore?": the ambiguity the current line was written to avoid.
+- [x] `cutscene_21` - "I'm still so green": about 37 characters, but the pixel width check passes.
+- [x] `cutscene_23`: no issues found.
+- [x] `cutscene_27` - "It's such a burden": optional; line 2 passes the pixel width check.
+- [x] `cutscene_29` - back to "Not watching, not watching.": an earlier reviewer called that a calque.
+- [x] `cutscene_30` - "Now this is karate...": optional, the plain line is weighty enough for him.
+- [x] `cutscene_33` - back to one line: too short, it brings a flicker (`docs/re/modes.md`).
+- [x] `edit_17` - "End": the original's own sign for this step reads END.
+- [x] `edit_11`, `edit_12` - "Near Dash", "Far Dash": as in the glossary, and right for both readings of 近/遠.
+- [x] Widths of `battle_00`, `06`, `09`, `13`, `18`, `21`: counted in characters by the reviewer; the build measures pixels and stops on a line that does not fit.
+- [x] `cutscene_22` missing from the chapters: it repeats `cutscene_20` in the original and takes its English from there (scenes 13 and 14).
+- [x] Round 4 (`cutscene_00`, `cutscene_20`, `battle_13`, `battle_18`, `battle_20`): each suggestion goes back to a wording an earlier round
+  rejected ("However many girls", "He's really gone", "how do you want it", "useless until", "Back for more"). All chapters are ok; the text is final.
+- [x] `cutscene_21` - "I wish he'd taught me more": ほしい is present tense, she still wants to learn from him.
