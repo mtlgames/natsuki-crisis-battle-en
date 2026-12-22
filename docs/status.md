@@ -2,16 +2,18 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 3. Identity build: not started. Last build: phase-0 unmodified copy of the dump (2026-12-22).
+- **Phase:** 4. Extract: not started. Last build: identity build, same SHA-1 as the dump, smoke ok (2026-12-22).
 - **Done:** Phase 0 (setup). Phase 1 (recon): `docs/re/README.md` indexes the notes. The script is small: 35 cutscene messages,
   22 battle lines, 10 cards, 19 edit labels, all raw (uncompressed); the staff roll is already in Latin letters. Two text engines
   (16x16 and 8x8). LZSS codec for graphics in `tools/lz.py`. 14 groups of Japanese drawn as tiles (G1-G14 in `docs/re/graphics.md`).
   No earlier translation found.
   Phase 2 (debug tool): `tools/debug/warp.lua` reaches 124 scenes from a cold boot (`tools/debug/scenes.tsv`), states and proof shots
   in `work/states/`. `tools/viewer.py` shows all 138 string ids in the game's own boxes. Commands are in `AGENTS.md`.
-- **Next:** Phase 3: unpack and repack with no edits, byte-identical, as a test. The build is still a plain copy, so decide what it
-  unpacks: the text tables (raw) and the LZSS blocks that phase 6 will edit (`tools/lz.py` recompresses to different bytes, so
-  untouched blocks must be kept verbatim).
+  Phase 3 (identity): `tools/repack.py` unpacks and repacks the 4 string tables (with pointers) and all 223 LZSS blocks;
+  `tests/test_identity.py` wipes those bytes first and gets the original ROM back. `lz.compress()` is now the original packer.
+- **Next:** Phase 4: extract to `script/` (JSON, `jp` + `en` per id) with `encode(decode())` and coverage tests. `tools/textdump.py`
+  already decodes all 138 strings; the encoder is missing. `repack.repack()` takes raw bytes per string and refuses text that
+  outgrows the original range; relocation to free space comes with phase 5.
 - **For phase 5:** the HYAKU endings (cutscenes 15-22) run for a fixed time and cut off a line that types too long
   (`docs/re/modes.md`); English needs a faster typewriter (`$1242`) or a longer scene there.
 - **Open bugs:** none.

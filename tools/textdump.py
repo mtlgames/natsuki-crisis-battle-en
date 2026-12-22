@@ -40,22 +40,24 @@ def dec8(rom, at):
     return "".join(out), at + 1
 
 
-def ptrs24(rom, at, n):
-    return [(rom[at + i * 3 + 2] & 0x3F) << 16 | rom[at + i * 3] | rom[at + i * 3 + 1] << 8 for i in range(n)]
+# (name, decoder, pointer table offset, count, pointer bytes): docs/re/text.md
+TABLES = [
+    ("cutscene", dec16, 0x25DB2, 35, 3),
+    ("card", dec16, 0x26385, 10, 3),
+    ("edit", dec16, 0x339B4, 71, 3),
+    ("battle", dec8, 0x319D5, 22, 2),
+]
 
 
-def ptrs16(rom, at, n):
-    return [at & 0xFF0000 | rom[at + i * 2] | rom[at + i * 2 + 1] << 8 for i in range(n)]
+def pointers(rom, at, n, width):
+    """File offsets a table names; a 16-bit pointer (width 2) is in the table's own bank."""
+    return [at & 0xFF0000 | int.from_bytes(rom[p:p + 2], "little") if width == 2 else
+            int.from_bytes(rom[p:p + 3], "little") & 0x3FFFFF for p in range(at, at + n * width, width)]
 
 
 def tables(rom):
-    """(name, decoder, pointer list) for each table in docs/re/text.md."""
-    return [
-        ("cutscene", dec16, ptrs24(rom, 0x25DB2, 35)),
-        ("card", dec16, ptrs24(rom, 0x26385, 10)),
-        ("edit", dec16, ptrs24(rom, 0x339B4, 71)),
-        ("battle", dec8, ptrs16(rom, 0x319D5, 22)),
-    ]
+    """(name, decoder, pointer list) for each table."""
+    return [(name, dec, pointers(rom, at, n, width)) for name, dec, at, n, width in TABLES]
 
 
 def main():

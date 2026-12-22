@@ -6,7 +6,7 @@ The unpacked data keeps each 16-byte 2bpp tile as 8 plane-0 bytes then 8 plane-1
 
     python -X utf8 tools/lz.py list            every block the code loads: offset, packed size, unpacked size
     python -X utf8 tools/lz.py unpack DIR      write each block, interleaved, to DIR/<offset>.bin
-    python -X utf8 tools/lz.py test            decompress/compress roundtrip on every block
+    python -X utf8 tools/lz.py test            recompress every block; fails unless the bytes are identical
 """
 import re
 import sys
@@ -45,34 +45,90 @@ def decompress(src, pos=0):
 
 
 def compress(data):
-    """Greedy LZSS: longest match, nearest on ties, window 4095, never reading before the start."""
+    """The original packer, byte for byte: Haruhiko Okumura's LZSS.C (1989, free to use and modify).
+
+    Its binary search tree decides which of several equal matches wins, so keep the insert/delete order as it is.
+    """
+    N, F = 4096, 18
+    buf = bytearray(N - F) + data
+    end = len(buf)
+    for i in range(F):  # the ring buffer still holds the bytes from N earlier past the end of the data
+        buf.append(buf[end + i - N] if end + i >= N else 0)
+    NIL = len(buf)
+    left, right, up = [NIL] * (NIL + 1), [NIL] * (NIL + 257), [NIL] * (NIL + 1)  # right[NIL + 1 + c] = root for byte c
+
+    def replace(old, new):
+        up[new] = up[old]
+        if right[up[old]] == old:
+            right[up[old]] = new
+        else:
+            left[up[old]] = new
+        up[old] = NIL
+
+    def insert(r):
+        """Add position r; return (match length, match position)."""
+        key = buf[r:r + F]
+        p, side = NIL + 1 + key[0], right
+        best = at = 0
+        while side[p] != NIL:
+            p = side[p]
+            other = buf[p:p + F]
+            if other == key:  # full match: the newer position takes the old one's place
+                left[r], right[r] = left[p], right[p]
+                up[left[p]] = up[right[p]] = r
+                replace(p, r)
+                return F, p
+            i = 1
+            while key[i] == other[i]:
+                i += 1
+            side = right if key[i] > other[i] else left
+            if i > best:
+                best, at = i, p
+        side[p], up[r] = r, p
+        return best, at
+
+    def delete(p):
+        if up[p] == NIL:
+            return
+        if right[p] == NIL:
+            q = left[p]
+        elif left[p] == NIL:
+            q = right[p]
+        else:
+            q = left[p]
+            if right[q] != NIL:
+                while right[q] != NIL:
+                    q = right[q]
+                right[up[q]] = left[q]
+                up[left[q]] = up[q]
+                left[q] = left[p]
+                up[left[p]] = q
+            right[q] = right[p]
+            up[right[p]] = q
+        replace(p, q)
+
     out = bytearray(len(data).to_bytes(2, "little"))
-    pos, n = 0, len(data)
-    while pos < n:
+    r = N - F
+    for i in range(1, F + 1):
+        insert(r - i)
+    size, at = insert(r)
+    while r < end:
         flags, items = 0, bytearray()
         for bit in range(8):
-            if pos >= n:
+            if r >= end:
                 break
-            best, dist = 0, 0
-            lo = max(0, pos - 4095)
-            while best < min(18, n - pos):
-                want = best + 1 if best >= 2 else 3
-                if want > n - pos:
-                    break
-                at = data.rfind(data[pos:pos + want], lo, pos + want - 1)
-                if at < 0:
-                    break
-                k = want
-                while k < min(18, n - pos) and data[at + k] == data[pos + k]:
-                    k += 1
-                best, dist = k, pos - at
-            if best >= 3:
-                items += (dist << 4 | (best - 3)).to_bytes(2, "little")
-                pos += best
+            size = min(size, end - r)
+            if size >= 3:
+                items += (r - at << 4 | (size - 3)).to_bytes(2, "little")
             else:
+                size = 1
                 flags |= 1 << bit
-                items.append(data[pos])
-                pos += 1
+                items.append(buf[r])
+            for _ in range(size):
+                delete(r - (N - F))
+                r += 1
+                if r < end:
+                    size, at = insert(r)
         out.append(flags)
         out += items
     return bytes(out)
@@ -119,10 +175,9 @@ def main():
             out.mkdir(parents=True, exist_ok=True)
             (out / f"{at:06X}.bin").write_bytes(interleave(data))
         elif cmd == "test":
-            packed = compress(data)
-            assert decompress(packed)[0] == data, f"{at:06X}: roundtrip differs"
-            assert deinterleave(interleave(data)) == data
-            print(f"{at:06X} {end - at:5d} -> {len(packed):5d} {'identical' if packed == rom[at:end] else 'differs'}")
+            same = compress(deinterleave(interleave(data))) == rom[at:end]
+            bad += not same
+            print(f"{at:06X} {end - at:5d} {'identical' if same else 'DIFFERS'}")
     sys.exit(1 if bad else 0)
 
 
