@@ -12,4 +12,12 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| [text.md](text.md) | both text engines, encodings, control codes, pointer tables, ranges, free space | verified; battle script ops not decoded; free space not trap-tested |
+| [compression.md](compression.md) | LZSS codec, block list | verified |
+| [modes.md](modes.md) | game modes, cutscene ids, leftover debug menus | verified; a few ids guessed (marked) |
+| [graphics.md](graphics.md) | every Japanese element drawn as tiles, with its source | sources verified; sprite layouts G3-G6 not decoded |
+
+**Header:** HiROM + FastROM (`$FFD5` = `31`), title `NATSUKI CRISIS BATTLE`, 2,621,440 bytes, no SRAM.
+
+**Prior work (searched 2026-12-22):** no fan translation or ROM patch found in any language. Useful for names and moves:
+https://rq87.flyingomelette.com/RQ/NCB/info.html (English fan page: characters, moves; not a patch).
