@@ -7,18 +7,15 @@ import repack
 import textdump
 import textgfx
 
-ASM = textdump.ROOT / "asm" / "text.asm"
+ASM = textdump.ROOT / "asm"
 ASAR = textdump.ROOT / "tools" / "asar" / "asar.exe"
 FREE = [(0x263AA0, 0x270000), (0x270000, 0x280000), (0x220D44, 0x230000)]  # runs of FF at bank ends; one range = one bank
 TABLES = {name: (at, count, width) for name, _, at, count, width in textdump.TABLES}
 
 
-def text(rom, override=None):
-    """rom (bytes) with every string of script/ replaced; override = {id: text} for test lines."""
-    out, free, limit = bytearray(rom), [list(r) for r in FREE], textgfx.limits()
-    ranges = repack.text_ranges(rom)
-    for start, end in ranges.values():  # nothing reads the Japanese any more
-        out[start:end] = b"\xff" * (end - start)
+def storage(rom, out):
+    """store(data): puts data into the free space of out, returns its CPU address."""
+    free = [list(r) for r in FREE]
 
     def store(data):
         """CPU address of data in free space, inside one bank."""
@@ -30,6 +27,14 @@ def text(rom, override=None):
                 return 0xC00000 | at
         raise ValueError("free space is full")
 
+    return store
+
+
+def text(rom, out, store, override=None):
+    """Replace every string of script/ in out; override = {id: text} for test lines."""
+    limit, ranges = textgfx.limits(), repack.text_ranges(rom)
+    for start, end in ranges.values():  # nothing reads the Japanese any more
+        out[start:end] = b"\xff" * (end - start)
     header_at, header_end = ranges["battle"]
     for _, name, slots, _, line in textgfx.texts(override):
         if name == "battle":  # 16-bit pointers: the header stays in bank $C3, where the Japanese was
@@ -43,15 +48,14 @@ def text(rom, override=None):
         table, _, width = TABLES[name]
         for i in slots:
             out[table + i * width:table + (i + 1) * width] = at.to_bytes(3, "little")[:width]
-    return bytes(out)
 
 
-def assemble(rom):
-    """rom with asm/text.asm applied."""
+def assemble(rom, source, defines):
+    """rom with asm/<source> applied; defines = {name: number}."""
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "rom.sfc"
         path.write_bytes(rom)
-        r = subprocess.run([ASAR, "--fix-checksum=off", ASM, path], capture_output=True, text=True)
+        r = subprocess.run([ASAR, "--fix-checksum=off", *(f"-D{k}=${v:X}" for k, v in defines.items()), ASM / source, path], capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(f"asar failed:\n{r.stdout}{r.stderr}")
         return path.read_bytes()

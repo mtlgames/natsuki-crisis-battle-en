@@ -15,7 +15,7 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | [text.md](text.md) | both text engines, encodings, control codes, pointer tables, ranges, free space | verified; battle script op lengths known, meanings guessed; the free space in use is trap-tested |
 | [compression.md](compression.md) | LZSS codec, block list | verified |
 | [modes.md](modes.md) | game modes, cutscene ids, leftover debug menus | verified; a few ids guessed (marked) |
-| [graphics.md](graphics.md) | every Japanese element drawn as tiles, with its source | sources verified; sprite layouts G3-G6 not decoded |
+| [graphics.md](graphics.md) | every Japanese element drawn as tiles, with its source | sources verified; sprite layouts decoded |
 
 **Header:** HiROM + FastROM (`$FFD5` = `31`), title `NATSUKI CRISIS BATTLE`, 2,621,440 bytes, no SRAM.
 

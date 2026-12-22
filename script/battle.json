@@ -10,7 +10,7 @@
   ],
   "speaker": "ほんどう",
   "jp": "<F2><F1>ほんどう「キミがまけたら|　　　　　デートするっていうのはどうかな？」",
-  "en": ""
+  "en": "<F2>Hondo: How about this? If you|lose, you go on a date with me."
  },
  {
   "id": "battle_01",
@@ -23,7 +23,7 @@
   ],
   "speaker": "なつき",
   "jp": "<F3><F0>なつき「クス…やあだ　ジョーダンでしょ」",
-  "en": ""
+  "en": "<F3>Natsuki: Hee hee... Oh, come on.|You're joking, right?"
  },
  {
   "id": "battle_02",
@@ -36,7 +36,7 @@
   ],
   "speaker": "ほんどう",
   "jp": "<F2><F0>ほんどう「ほんきさ」",
-  "en": ""
+  "en": "<F2>Hondo: I'm serious."
  },
  {
   "id": "battle_03",
@@ -49,7 +49,7 @@
   ],
   "speaker": "リナ",
   "jp": "<F2><F1>リナ「そんなに　オレとやりてえんなら|　　　　　　　　　　　　　　　やってやらあ！」",
-  "en": ""
+  "en": "<F2>Rina: If you wanna fight me that|bad, then you're on!"
  },
  {
   "id": "battle_04",
@@ -62,7 +62,7 @@
   ],
   "speaker": "なつき",
   "jp": "<F3><F0>なつき「やるしかないようね！！」",
-  "en": ""
+  "en": "<F3>Natsuki: Guess I've got no choice!!"
  },
  {
   "id": "battle_05",
@@ -75,7 +75,7 @@
   ],
   "speaker": "かんどり",
   "jp": "<F2><F0>かんどり「こい！　きすみ　なつき！！」",
-  "en": ""
+  "en": "<F2>Kandori: Come, Natsuki Kisumi!!"
  },
  {
   "id": "battle_06",
@@ -88,7 +88,7 @@
   ],
   "speaker": "なつき",
   "jp": "<F3><F0>なつき「あなたは　ゆるさない！！」",
-  "en": ""
+  "en": "<F3>Natsuki: You won't get away with this!!"
  },
  {
   "id": "battle_07",
@@ -101,7 +101,7 @@
   ],
   "speaker": "ほんどう",
   "jp": "<F3><F1>ほんどう「たのむよ　なつきーッ！アイツに|　　　　　　　　いいよられて　こまってんだよ！」",
-  "en": ""
+  "en": "<F3>Hondo: Please, Natsukiii! That guy|won't stop hitting on me!"
  },
  {
   "id": "battle_08",
@@ -114,7 +114,7 @@
   ],
   "speaker": "えんどう",
   "jp": "<F2><F0>えんどう「なーおーちゃん　みっけー」",
-  "en": ""
+  "en": "<F2>Endo: Naaao-chan! Found youuu!"
  },
  {
   "id": "battle_09",
@@ -127,7 +127,7 @@
   ],
   "speaker": "えんどう",
   "jp": "<F2><F1>えんどう「なつきーっ！じゃまするなら|　　　　　　　　　　　　ブッつぶすのみいい」",
-  "en": ""
+  "en": "<F2>Endo: Natsukiii! Get in my way|and I'll just have to crush yooou!"
  },
  {
   "id": "battle_10",
@@ -140,7 +140,7 @@
   ],
   "speaker": "なつき",
   "jp": "<F3><F0>なつき「あーあ　やっぱりこうなるのね」",
-  "en": ""
+  "en": "<F3>Natsuki: Oh, boy. I knew it'd|come to this."
  },
  {
   "id": "battle_11",
@@ -153,7 +153,7 @@
   ],
   "speaker": "ビガロー",
   "jp": "<F2><F0>ビガロー「アキをいじめた　おかえしでーっ！」",
-  "en": ""
+  "en": "<F2>Bigaro: This here's payback|for pickin' on Aki!"
  },
  {
   "id": "battle_12",
@@ -166,7 +166,7 @@
   ],
   "speaker": "つぐお",
   "jp": "<F2><F1>つぐお「この　うすらバカが|　　　　　　　　　　みのほどを　しれえい！！」",
-  "en": ""
+  "en": "<F2>Tsuguo: You witless fool!|Know your plaaace!!"
  },
  {
   "id": "battle_13",
@@ -179,7 +179,7 @@
   ],
   "speaker": "つぐお",
   "jp": "<F2><F1>つぐお「さあ　どうしてほしい？…|　　　　　　　きすみ　なつき　くっくっくっく…」",
-  "en": ""
+  "en": "<F2>Tsuguo: Now, what'll it be...?|Natsuki Kisumi... Keh heh heh..."
  },
  {
   "id": "battle_14",
@@ -192,7 +192,7 @@
   ],
   "speaker": "かんどり",
   "jp": "<F2><F0>かんどり「くるがいい！！」",
-  "en": ""
+  "en": "<F2>Kandori: Come at me!!"
  },
  {
   "id": "battle_15",
@@ -205,7 +205,7 @@
   ],
   "speaker": "なつき",
   "jp": "<F3><F0>なつき「いくぞ！」",
-  "en": ""
+  "en": "<F3>Natsuki: Here I come!"
  },
  {
   "id": "battle_16",
@@ -218,7 +218,7 @@
   ],
   "speaker": "やなぎさわ",
   "jp": "<F2><F0>やなぎさわ「こいっ　きすみ！！」",
-  "en": ""
+  "en": "<F2>Yanagisawa: Come on, Kisumi!!"
  },
  {
   "id": "battle_17",
@@ -231,7 +231,7 @@
   ],
   "speaker": "なつき",
   "jp": "<F3><F0>なつき「いっくぞお！！」",
-  "en": ""
+  "en": "<F3>Natsuki: Here I cooome!!"
  },
  {
   "id": "battle_18",
@@ -244,7 +244,7 @@
   ],
   "speaker": "やなぎさわ",
   "jp": "<F2><F1>やなぎさわ「どんなワザでも　じゆうに|　　　　　　　　　つかえてこそ　いみがある！」",
-  "en": ""
+  "en": "<F2>Yanagisawa: Any technique is useless|until you can use it freely!"
  },
  {
   "id": "battle_19",
@@ -257,7 +257,7 @@
   ],
   "speaker": "なつき",
   "jp": "<F3><F0>なつき「はい　せんぱい！！」",
-  "en": ""
+  "en": "<F3>Natsuki: Yes, Senpai!!"
  },
  {
   "id": "battle_20",
@@ -270,7 +270,7 @@
   ],
   "speaker": "かんどり",
   "jp": "<F2><F1>かんどり「こりもせず　またでてきたか…|　　　　　　いつでもこいっ！！きすみ　なつき」",
-  "en": ""
+  "en": "<F2>Kandori: Back for more? Come at me|any time, Natsuki Kisumi!!"
  },
  {
   "id": "battle_21",
@@ -283,6 +283,6 @@
   ],
   "speaker": "なつき",
   "jp": "<F3><F1>なつき「まけないわよ！もう、どんなワザだって|　　　　　じゆうに、つかいこなせるんだから！」",
-  "en": ""
+  "en": "<F3>Natsuki: I won't lose! Now I can|use any technique freely!"
  }
 ]

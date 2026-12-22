@@ -8,7 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import bdf  # noqa: E402
 import build  # noqa: E402
+import gfx  # noqa: E402
 import insert  # noqa: E402
+import letters  # noqa: E402
+import lz  # noqa: E402
 import repack  # noqa: E402
 import textdump  # noqa: E402
 import textgfx  # noqa: E402
@@ -16,6 +19,8 @@ import textgfx  # noqa: E402
 pytestmark = pytest.mark.skipif(not build.ROM.is_file(), reason="ROM absent")
 CODE = [(0x25B9E, 0x25B9F), (0x25C3C, 0x25C40), (0x25D38, 0x25D3A), (0x25D48, 0x25D4B), (0x25D52, 0x25D55), (0x2DB00, 0x2DC00),
         (0x30F64, 0x30F67), (0x34B00, 0x34C00), (0x32E17, 0x32E1B), (0x32E29, 0x32E2D)]  # asm/text.asm
+CALLS = [(0xDDE4, 0xDDF5), (0xDFE3, 0xDFEB), (0xE060, 0xE123), (0xE151, 0xE155), (0xE185, 0xE18E), (0x1FE00, 0x1FF00),  # asm/letters.asm
+         letters.LAYOUTS, (0x1CEFC, 0x1CFC2), *((site, site + 12) for site, *_ in letters.LOADERS), (gfx.HUD_TABLE, gfx.HUD_TABLE + 96)]
 
 
 @pytest.fixture(scope="module")
@@ -34,8 +39,27 @@ def ink(data, cols):
             if data[i * 16 + y * 2] >> 7 - x & 1 and not data[i * 16 + y * 2 + 1] >> 7 - x & 1}
 
 
-def test_only_text_and_free_space_change(rom, en):
-    allowed = [*insert.FREE, *CODE, *repack.text_ranges(rom).values(), *((at, at + n * w) for _, _, at, n, w in textdump.TABLES)]
+@pytest.fixture(scope="module")
+def drawn(rom):
+    """{offset: Block} of the packed blocks with English lettering."""
+    blocks = gfx.opener(rom, bytearray(rom))
+    for draw in gfx.GROUPS:
+        draw(blocks)
+    return blocks.opened
+
+
+def test_loaders_reach_the_drawn_blocks(rom, en, drawn):
+    sites = lz.blocks(rom)
+    for at, block in drawn.items():
+        assert sites[at]
+        for site in sites[at]:
+            source = int.from_bytes(en[site + 1:site + 3] + en[site + 6:site + 7], "little") & 0x3FFFFF
+            assert lz.interleave(lz.decompress(en, source)[0]) == block.data, f"{at:06X}"
+
+
+def test_only_text_lettering_and_free_space_change(rom, en, drawn):
+    packed = [(at, block.end) for at, block in drawn.items()] + [(site, site + 7) for at in drawn for site in lz.blocks(rom)[at]]
+    allowed = [*insert.FREE, *CODE, *CALLS, *packed, *repack.text_ranges(rom).values(), *((at, at + n * w) for _, _, at, n, w in textdump.TABLES)]
     diff = [i for i in range(len(rom)) if rom[i] != en[i]]
     assert len(en) == len(rom)
     assert not [f"{i:06X}" for i in diff if not any(a <= i < b for a, b in allowed)]

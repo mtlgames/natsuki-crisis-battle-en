@@ -10,7 +10,7 @@
   ],
   "speaker": "本堂",
   "jp": "　本堂「言いよる女を何人モノ|　　　　　にしても同じ事だ…」",
-  "en": ""
+  "en": "Hondo: Girls hit on me, I make them|mine. It's always the same..."
  },
  {
   "id": "cutscene_01",
@@ -23,7 +23,7 @@
   ],
   "speaker": "本堂",
   "jp": "　本堂「貴澄なつき…必ず|　　　　　　落としてやる！」",
-  "en": ""
+  "en": "Hondo: Natsuki Kisumi... I'll make|you fall for me, just you wait!"
  },
  {
   "id": "cutscene_02",
@@ -36,7 +36,7 @@
   ],
   "speaker": "リナ",
   "jp": "　リナ「うるせえ！！|　　　　俺に命令するな！！」",
-  "en": ""
+  "en": "Rina: Shut up!!|Don't you order me around!!"
  },
  {
   "id": "cutscene_03",
@@ -49,7 +49,7 @@
   ],
   "speaker": "リナ",
   "jp": "　リナ「こいつ…|　　　　エラそうにしやがって！」",
-  "en": ""
+  "en": "Rina: You little...|Acting all high and mighty!"
  },
  {
   "id": "cutscene_04",
@@ -62,7 +62,7 @@
   ],
   "speaker": "なつき",
   "jp": "　　なつき「リナーっ！！」",
-  "en": ""
+  "en": "Natsuki: Rinaaa!!"
  },
  {
   "id": "cutscene_05",
@@ -75,7 +75,7 @@
   ],
   "speaker": "神取",
   "jp": "　神取「きさま…|　　　　名は　なんと言う！？」",
-  "en": ""
+  "en": "Kandori: You...|Tell me your name!!"
  },
  {
   "id": "cutscene_06",
@@ -88,7 +88,7 @@
   ],
   "speaker": "なつき",
   "jp": "　なつき「…貴澄なつき！！」",
-  "en": ""
+  "en": "Natsuki: ...Natsuki Kisumi!!"
  },
  {
   "id": "cutscene_07",
@@ -100,7 +100,7 @@
    3
   ],
   "jp": "　　　「ほあああああああ」",
-  "en": ""
+  "en": "\"Hwaaaaaaaah!\""
  },
  {
   "id": "cutscene_08",
@@ -113,7 +113,7 @@
   ],
   "speaker": "遠藤",
   "jp": "　遠藤「本堂尚弥は|　　　　　　私のモノよー！」",
-  "en": ""
+  "en": "Endo: Naoya Hondo|is all miiine!"
  },
  {
   "id": "cutscene_09",
@@ -126,7 +126,7 @@
   ],
   "speaker": "アキ",
   "jp": "　アキ「おねがーい　私を|　　　いじめた女をやっつけて」",
-  "en": ""
+  "en": "Aki: Pretty pleeease! Beat up|the girl who picked on me!"
  },
  {
   "id": "cutscene_10",
@@ -139,7 +139,7 @@
   ],
   "speaker": "美我郎",
   "jp": "　美我郎「おまえをいじめたのは|　　　　　　どんな女だーっ！！」",
-  "en": ""
+  "en": "Bigaro: What kinda girl was it|that picked on you!?"
  },
  {
   "id": "cutscene_11",
@@ -152,7 +152,7 @@
   ],
   "speaker": "次男",
   "jp": "　　次男「柳澤の弟子とは…|　　　　　　　くっくっく」",
-  "en": ""
+  "en": "Tsuguo: Yanagisawa's pupil, eh...?|Keh heh heh."
  },
  {
   "id": "cutscene_12",
@@ -165,7 +165,7 @@
   ],
   "speaker": "次男",
   "jp": "　次男「もう　おまえに|　　　　　　　朝は来ない…」",
-  "en": ""
+  "en": "Tsuguo: You will never see|another morning..."
  },
  {
   "id": "cutscene_13",
@@ -178,7 +178,7 @@
   ],
   "speaker": "神取",
   "jp": "　神取「おまえに負けた|　　　あの日から私は変わった！」",
-  "en": ""
+  "en": "Kandori: I have changed since|the day I lost to you!"
  },
  {
   "id": "cutscene_14",
@@ -191,7 +191,7 @@
   ],
   "speaker": "なつき",
   "jp": "　　なつき「先輩も卒業か…」",
-  "en": ""
+  "en": "Natsuki: So it's time for Senpai|to graduate..."
  },
  {
   "id": "cutscene_15",
@@ -204,7 +204,7 @@
   ],
   "speaker": "柳澤",
   "jp": "　柳澤「おまえの力|　　　存分に見せてもらうぞ！」",
-  "en": ""
+  "en": "Yanagisawa: Now show me|everything you've got!"
  },
  {
   "id": "cutscene_16",
@@ -217,7 +217,7 @@
   ],
   "speaker": "なつき",
   "jp": "　　なつき「お願いします！」",
-  "en": ""
+  "en": "Natsuki: I'm ready, Senpai!"
  },
  {
   "id": "cutscene_17",
@@ -230,7 +230,7 @@
   ],
   "speaker": "柳澤",
   "jp": "　柳澤「貴澄！自分自身の|　　　　ワザを見いだせ！！」",
-  "en": ""
+  "en": "Yanagisawa: Kisumi! Find a technique|that's yours alone!!"
  },
  {
   "id": "cutscene_18",
@@ -243,7 +243,7 @@
   ],
   "speaker": "神取",
   "jp": "　神取「待って…|　　　　もう闘えないのか？」",
-  "en": ""
+  "en": "Kandori: Wait...|Can't we fight anymore?"
  },
  {
   "id": "cutscene_19",
@@ -256,7 +256,7 @@
   ],
   "speaker": "なつき",
   "jp": "　なつき「…これからが|　　　　　本当の戦いよ！！」",
-  "en": ""
+  "en": "Natsuki: ...The real battle|starts now!!"
  },
  {
   "id": "cutscene_20",
@@ -271,7 +271,7 @@
   ],
   "speaker": "リナ",
   "jp": "　リナ「行っちゃったよ|　　　　　　　柳澤先輩…」",
-  "en": ""
+  "en": "Rina: He's really gone...|Yanagisawa-senpai..."
  },
  {
   "id": "cutscene_21",
@@ -284,7 +284,7 @@
   ],
   "speaker": "なつき",
   "jp": "　なつき「まだまだ未熟なのに…|　　　　もっと教えてほしいのに」",
-  "en": ""
+  "en": "Natsuki: I still have so far to go...|I wish he'd teach me more."
  },
  {
   "id": "cutscene_23",
@@ -297,7 +297,7 @@
   ],
   "speaker": "空手部員達",
   "jp": "　　空手部員達「主将！！」",
-  "en": ""
+  "en": "Karate Club: Captain!!"
  },
  {
   "id": "cutscene_24",
@@ -310,7 +310,7 @@
   ],
   "speaker": "なつき",
   "jp": "　なつき「先輩やりました！」",
-  "en": ""
+  "en": "Natsuki: I did it, Senpai!"
  },
  {
   "id": "cutscene_25",
@@ -323,7 +323,7 @@
   ],
   "speaker": "リナ",
   "jp": "　リナ「へへーっ|　　　　どんなもんだい！！」",
-  "en": ""
+  "en": "Rina: Heh heh!|How d'you like that!!"
  },
  {
   "id": "cutscene_26",
@@ -336,7 +336,7 @@
   ],
   "speaker": "神取",
   "jp": "　神取「闘う事がこんなに|　　　　たのしかったなんて…」",
-  "en": ""
+  "en": "Kandori: I never knew fighting|could be this much fun..."
  },
  {
   "id": "cutscene_27",
@@ -349,7 +349,7 @@
   ],
   "speaker": "本堂",
   "jp": "　本堂「こまっちゃうよねボクを|　　　　　ねたむ男がおおくって」",
-  "en": ""
+  "en": "Hondo: It's tough, you know? So|many guys are jealous of me."
  },
  {
   "id": "cutscene_28",
@@ -362,7 +362,7 @@
   ],
   "speaker": "遠藤",
   "jp": "　遠藤「尚ちゃーん見てる！？」",
-  "en": ""
+  "en": "Endo: Nao-chaaan, are you watching!?"
  },
  {
   "id": "cutscene_29",
@@ -375,7 +375,7 @@
   ],
   "speaker": "本堂",
   "jp": "　本堂「見てない、見てない」",
-  "en": ""
+  "en": "Hondo: Not watching, not watching."
  },
  {
   "id": "cutscene_30",
@@ -388,7 +388,7 @@
   ],
   "speaker": "柳澤",
   "jp": "　柳澤「これが空手だぞ…貴澄」",
-  "en": ""
+  "en": "Yanagisawa: This is karate... Kisumi."
  },
  {
   "id": "cutscene_31",
@@ -401,7 +401,7 @@
   ],
   "speaker": "アキ",
   "jp": "　アキ「すきだよ…ビガロー」",
-  "en": ""
+  "en": "Aki: I love you... Bigaro."
  },
  {
   "id": "cutscene_32",
@@ -414,7 +414,7 @@
   ],
   "speaker": "美我郎",
   "jp": "　美我郎「でへへへっ」",
-  "en": ""
+  "en": "Bigaro: Duh-heh-heh!"
  },
  {
   "id": "cutscene_33",
@@ -427,7 +427,7 @@
   ],
   "speaker": "女達",
   "jp": "　女達「ホントはカッコいいんだ」",
-  "en": ""
+  "en": "Girls: He's actually so handsome!"
  },
  {
   "id": "cutscene_34",
@@ -440,6 +440,6 @@
   ],
   "speaker": "次男",
   "jp": "　次男「フッ」|",
-  "en": ""
+  "en": "Tsuguo: Heh."
  }
 ]
