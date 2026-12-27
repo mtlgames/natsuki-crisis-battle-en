@@ -18,7 +18,7 @@ Hooks: `git config core.hooksPath tools/hooks` (pre-commit runs the check).
 - Fit:      `python -X utf8 tools/textgfx.py` then `python -X utf8 tools/skillrun.py boxes.py work/boxes_text.tsv docs/boxes.tsv` (widths in `docs/boxes.tsv`; the build stops on a line that does not fit)
 - Release:  `python -X utf8 tools/release.py --version X.Y` -> release/ (every gate, patch, re-apply, zip; `--force` overwrites; never publish without the user)
 - Playtest: `tools/skillrun.py play.py work/playtest/NAME --rom ROM --script tools/debug/warp.lua --var GOD=1 --var WEAK=1`, brief `docs/playtester-brief.md`, reports in `docs/bugs.md`
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Natsuki Crisis Battle (Japan).sfc` (gitignored; 2,621,440 bytes, HiROM + FastROM, no SRAM, no copier header; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`).
